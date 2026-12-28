@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title id="page-title">Veklom Modular Command Factory v3 — Seqlock Runtime</title>
+  <link rel="stylesheet" href="/VeklomActivityCue.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body data-grid="midnight-slate" data-layer="0">
+  <!-- Zone 1: Admin-Pinned Hard-Locked Bar -->
+  <header class="zone1-topbar" role="banner">
+    <div class="topbar-left">
+      <div class="brand-mark">
+        <span id="cue-system-mount"></span>
+        <span id="brand-name">VEKLOM v3</span>
+      </div>
+      <div class="cue-strip" aria-label="Veklom Activity Cues">
+        <span id="cue-discovery-mount"></span>
+        <span id="cue-authority-mount"></span>
+        <span id="cue-execution-mount"></span>
+        <span id="cue-transport-mount"></span>
+      </div>
+      <span class="badge" id="badge-coi">COI: checking</span>
+      <span class="badge" id="badge-sab">SAB: Seqlock</span>
+      <span class="badge" id="badge-sync">LOCAL_FALLBACK</span>
+    </div>
+
+    <div class="topbar-center">
+      <select id="select-grid" aria-label="Drafting Grid Preset">
+        <option value="midnight-slate">Midnight Slate</option>
+        <option value="drafting-green">Drafting Green</option>
+        <option value="clean-obsidian">Clean Obsidian</option>
+        <option value="blueprint-steel">Blueprint Steel</option>
+      </select>
+      <select id="select-layer" aria-label="Inspector Onion Layer">
+        <option value="0">Layer 0 · Operator</option>
+        <option value="1">Layer 1 · Builder</option>
+        <option value="2">Layer 2 · Systems</option>
+      </select>
+      <select id="select-locale" aria-label="Locale">
+        <option value="en-CA">en-CA</option>
+        <option value="fr-CA">fr-CA</option>
+        <option value="es">es</option>
+      </select>
+    </div>
+
+    <div class="topbar-right">
+      <button id="btn-onboard" type="button" class="btn-accent">28s Launch</button>
+      <button id="btn-relay" type="button">Relay (4–6h)</button>
+      <button id="btn-reset" type="button" class="btn-reset">Reset</button>
+      <button id="btn-estop" type="button" class="btn-estop">E-STOP · 423</button>
+    </div>
+  </header>
+
+  <!-- Inspector Onion Progressive Disclosure Strip (Layer 0 / 1 / 2) -->
+  <section id="onion-strip" class="onion-strip" aria-label="Inspector Onion Layer Strip">
+    <div id="onion-desc" class="onion-desc">
+      Operator view: clear plain-English status, live safety cues, and one-click Emergency Stop.
+    </div>
+    <div id="layer1-builder-bar" class="layer1-builder-bar">
+      <div class="builder-group">
+        <button id="builder-transport-eval" type="button">Probe CQC &amp; GAS Boundaries</button>
+      </div>
+      <div class="builder-group">
+        <label for="builder-lease-minutes" id="builder-lease-label">Elapsed Minutes</label>
+        <input id="builder-lease-minutes" type="number" min="0" max="360" value="60" style="width:70px">
+        <button id="builder-lease-eval" type="button">Evaluate Studio Lease</button>
+      </div>
+      <div class="builder-group">
+        <select id="builder-pqc-alg" aria-label="PQC Algorithm">
+          <option value="ML-DSA-65">ML-DSA-65</option>
+          <option value="SLH-DSA-128s">SLH-DSA-128s</option>
+          <option value="SLH-DSA-256s">SLH-DSA-256s</option>
+          <option value="SLH-DSA-256f">SLH-DSA-256f</option>
+        </select>
+        <button id="builder-pqc-swap" type="button">Rotate PQC Slot (RCU+EBR)</button>
+      </div>
+      <span id="builder-status-pill" class="badge">Ready.</span>
+    </div>
+    <div id="layer2-systems-bar" class="layer2-systems-bar">
+      <span id="layer2-summary-code" class="vac-token">SEQLOCK SAB · RFC 8785 · AES-256-GCM · AISS v2.0</span>
+      <button id="layer2-validate-bp" type="button">Validate Blueprint (Shadow-Mirror)</button>
+      <button id="layer2-open-modal" type="button" class="btn-accent">Inspector</button>
+    </div>
+  </section>
+
+  <!-- Zero-Tab Spatial Stage -->
+  <main id="spatial-stage" class="spatial-stage" role="main" aria-label="Veklom Zero-Tab Spatial Stage">
+    <svg id="bus-layer" class="stage-overlay-svg" aria-hidden="true"></svg>
+    <svg id="ink-layer" class="stage-overlay-svg" aria-hidden="true"></svg>
+  </main>
+
+  <!-- Floating Command Dock -->
+  <nav class="command-dock" id="command-dock" aria-label="Command Dock">
+    <button id="dock-mode-move" type="button" class="btn-accent" title="Move / Wire">Move / Wire</button>
+    <button id="dock-mode-draw" type="button" title="Ink Draw">Ink Draw</button>
+    <button id="dock-clear-ink" type="button" title="Clear Ink">Clear Ink</button>
+    <span class="dock-sep" aria-hidden="true"></span>
+    <button type="button" class="ink-swatch active" data-ink="#38bdf8" data-swatch-key="oceanBlue" style="background:#38bdf8" title="Ocean Blue" aria-label="Ocean Blue"></button>
+    <button type="button" class="ink-swatch" data-ink="#fbbf24" data-swatch-key="warmGold" style="background:#fbbf24" title="Warm Gold" aria-label="Warm Gold"></button>
+    <button type="button" class="ink-swatch" data-ink="#34d399" data-swatch-key="mintGreen" style="background:#34d399" title="Mint Green" aria-label="Mint Green"></button>
+    <button type="button" class="ink-swatch" data-ink="#f472b6" data-swatch-key="brightPink" style="background:#f472b6" title="Bright Pink" aria-label="Bright Pink"></button>
+    <button type="button" class="ink-swatch" data-ink="#f8fafc" data-swatch-key="chalkWhite" style="background:#f8fafc" title="Chalk White" aria-label="Chalk White"></button>
+    <span class="dock-sep" aria-hidden="true"></span>
+    <button id="dock-perturb" type="button">Wind Drift</button>
+    <button id="dock-export" type="button">Export JSON</button>
+    <button id="dock-inspector" type="button">Inspector</button>
+  </nav>
+
+  <!-- Right-Click Switchboard Context Menu -->
+  <div id="context-menu" class="context-menu" role="menu">
+    <button type="button" role="menuitem" data-action="toggle-draw">Toggle Ink Pencil Mode</button>
+    <button type="button" role="menuitem" data-action="clone-perimeter">Clone Perimeter Capsule</button>
+    <button type="button" role="menuitem" data-action="flip-all">Flip All A / B Views</button>
+    <button type="button" role="menuitem" data-action="perturb">Inject Wind Drift Perturbation</button>
+    <button type="button" role="menuitem" data-action="open-onboard">Open 28s Onboarding</button>
+    <button type="button" role="menuitem" data-action="open-relay">Open Follow-the-Sun Relay</button>
+    <button type="button" role="menuitem" data-action="export-json">Export Workspace Blueprint JSON</button>
+  </div>
+
+  <!-- 28-Second 3-Click Onboarding & Vertical Pack Modal -->
+  <div id="modal-onboard" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="onboard-title">
+    <div class="modal-card">
+      <h2 id="onboard-title" style="margin:0 0 6px">28-Second Launch · Role, Look, Live</h2>
+      <p id="onboard-sub" style="margin:0 0 12px;color:var(--text-muted)">Studio Mode and Watch Mode share identical validated canvas templates.</p>
+      <div class="modal-grid">
+        <div class="metric-cell">
+          <div id="onboard-step-role" class="metric-label">1. Role Preset</div>
+          <select id="onboard-role" style="width:100%;margin-top:6px">
+            <option value="1">Tier 1 — Triage Operator</option>
+            <option value="2">Tier 2 — Cross-System Specialist</option>
+            <option value="3" selected>Tier 3 — Critical Sign-Off</option>
+          </select>
+        </div>
+        <div class="metric-cell">
+          <div id="onboard-step-pack" class="metric-label">2. Vertical Pack</div>
+          <select id="onboard-pack" style="width:100%;margin-top:6px">
+            <option value="sre-overnight-watch">SRE Over-Night Watch (OTel)</option>
+            <option value="payment-rails-iso20022">Payment Rails (ISO 20022 / FIX)</option>
+            <option value="ai-worker-fleet">AI Worker Fleet (WebTransport)</option>
+          </select>
+        </div>
+        <div class="metric-cell">
+          <div id="onboard-step-grid" class="metric-label">3. Visual Grid</div>
+          <select id="onboard-grid" style="width:100%;margin-top:6px">
+            <option value="midnight-slate">Midnight Slate</option>
+            <option value="drafting-green">Drafting Green</option>
+            <option value="clean-obsidian">Clean Obsidian</option>
+            <option value="blueprint-steel">Blueprint Steel</option>
+          </select>
+        </div>
+        <div class="metric-cell">
+          <label for="onboard-accuracy" id="onboard-accuracy-label" class="metric-label">Studio Accuracy (%)</label>
+          <input id="onboard-accuracy" type="number" min="0" max="100" step="0.1" value="98.8" style="width:100%;margin-top:6px">
+        </div>
+        <div class="metric-cell">
+          <label for="onboard-latency" id="onboard-latency-label" class="metric-label">Override Latency (ms)</label>
+          <input id="onboard-latency" type="number" min="0" step="10" value="410" style="width:100%;margin-top:6px">
+        </div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+        <button id="onboard-cancel" type="button">Close</button>
+        <button id="onboard-launch" type="button" class="btn-accent">Flip to Live Watch Mode</button>
+      </div>
+      <pre id="onboard-output" class="pre-code" style="margin-top:12px;display:none"></pre>
+    </div>
+  </div>
+
+  <!-- 4–6h Follow-the-Sun Relay & Studio Lease Modal -->
+  <div id="modal-relay" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="relay-title">
+    <div class="modal-card">
+      <h2 id="relay-title" style="margin:0 0 6px">4–6 Hour Follow-the-Sun Relay &amp; Article 14 Ledger</h2>
+      <p id="relay-sub" style="margin:0 0 12px;color:var(--text-muted)">APAC -&gt; EMEA -&gt; AMER automated handover digest sealed into GnomLedger (RFC 8785 + AES-256-GCM AAD).</p>
+      <div class="modal-grid">
+        <div class="metric-cell">
+          <label for="relay-from" id="relay-from-label" class="metric-label">From Region</label>
+          <select id="relay-from" style="width:100%;margin-top:6px">
+            <option value="APAC">APAC</option>
+            <option value="EMEA">EMEA</option>
+            <option value="AMER">AMER</option>
+          </select>
+        </div>
+        <div class="metric-cell">
+          <label for="relay-hours" id="relay-hours-label" class="metric-label">Shift Length (4–6h)</label>
+          <input id="relay-hours" type="number" min="4" max="6" value="5" style="width:100%;margin-top:6px">
+        </div>
+        <div class="metric-cell">
+          <label for="relay-op" id="relay-op-label" class="metric-label">Operator ID</label>
+          <input id="relay-op" type="text" value="op-apac-01" style="width:100%;margin-top:6px">
+        </div>
+        <div class="metric-cell">
+          <label for="relay-pending" id="relay-pending-label" class="metric-label">Pending Exceptions</label>
+          <input id="relay-pending" type="number" min="0" step="1" value="0" style="width:100%;margin-top:6px">
+        </div>
+        <div class="metric-cell">
+          <label for="relay-m2m" id="relay-m2m-label" class="metric-label">M2M Absorbed Count</label>
+          <input id="relay-m2m" type="number" min="0" step="1" value="0" style="width:100%;margin-top:6px">
+        </div>
+      </div>
+      <div class="modal-lease-box">
+        <div id="relay-lease-title" class="metric-label" style="margin-bottom:6px">Studio Mode Discovery Lease (120m peak / 180m cap)</div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <label for="relay-elapsed-min" id="relay-elapsed-label" class="metric-label">Elapsed Minutes</label>
+          <input id="relay-elapsed-min" type="number" min="0" max="360" value="60" style="width:90px">
+          <button id="relay-eval-lease-btn" type="button">Evaluate Studio Lease</button>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px;flex-wrap:wrap">
+        <button id="relay-verify-ledger" type="button">Verify GnomLedger</button>
+        <button id="relay-submit" type="button" class="btn-accent">Seal Handover Digest</button>
+        <button id="relay-close" type="button">Close</button>
+      </div>
+      <pre id="relay-output" class="pre-code" style="margin-top:12px">Ready.</pre>
+    </div>
+  </div>
+
+  <!-- Layer 2 Systems / Blueprint Modal -->
+  <div id="modal-inspector" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="inspector-title">
+    <div class="modal-card">
+      <h2 id="inspector-title" style="margin:0 0 6px">Inspector Onion · Systems &amp; Builder Diagnostics</h2>
+      <pre id="inspector-output" class="pre-code"></pre>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px;flex-wrap:wrap">
+        <button id="inspector-pqc-swap" type="button">Rotate PQC Slot (RCU+EBR)</button>
+        <button id="inspector-transport-eval" type="button">Probe CQC &amp; GAS Boundaries</button>
+        <button id="inspector-blueprint-validate" type="button">Validate Blueprint (Shadow-Mirror)</button>
+        <button id="inspector-close" type="button" class="btn-accent">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dynamic 36x36 Ink-Aware 3D Pencil Cursor (Hotspot 3, 32) -->
+  <svg id="pencil-cursor" class="pencil-cursor-el" viewBox="0 0 36 36" aria-hidden="true">
+    <polygon points="3,32 10,30 7,25" fill="#e2e8f0" stroke="#0f172a" stroke-width="1"></polygon>
+    <polygon id="pencil-tip-color" points="3,32 6.8,30.9 5.1,28.1" fill="#38bdf8"></polygon>
+    <polygon points="7,25 10,30 31,9 26,4" fill="#cbd5e1" stroke="#0f172a" stroke-width="1"></polygon>
+    <polygon points="26,4 31,9 33,7 28,2" fill="#f472b6" stroke="#0f172a" stroke-width="1"></polygon>
+  </svg>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

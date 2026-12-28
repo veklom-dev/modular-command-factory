@@ -1,0 +1,251 @@
+{
+  "meta": {
+    "locale": "es",
+    "language": "Español"
+  },
+  "cli": {
+    "title": "Suite de prueba SPSC sin copia Veklom RCPT-1410",
+    "usage": "Uso: rcpt-1410 <prove|bench|mutate|estop|verify|doctor|serve|mcp|relay|ports|smoke|transport|pqc|lease> [--json] [--dry-run] [--locale en-CA|fr-CA|es] [--rate <n>] [--updates <n>] [--ledger <ruta>] [--out <ruta>]",
+    "unknownCommand": "Comando desconocido: {command}",
+    "dryRunNotice": "[SIMULACIÓN] Solo vista previa — no se escribirán recibos ni libros de auditoría.",
+    "doctorTitle": "Verificación del entorno de ejecución y capacidades del host",
+    "benchTitle": "Experimento de refutación RCPT-1410 (JSON heredado vs. SAB de doble búfer)",
+    "mutateTitle": "Auditoría de mutaciones adversarias RCPT-1410 (puerta 3/3)",
+    "estopTitle": "Compuerta autoritativa de parada de emergencia con cerca de época",
+    "estopLatched": "Parada de emergencia activada en la época {epoch}; mutaciones posteriores devuelven HTTP 423.",
+    "estopDenied": "Comando denegado por cerca de época monótona (HTTP {status}): {code}",
+    "proveTitle": "Prueba determinista de dos semillas RCPT-1410 y sellado de recibo",
+    "proveDryRunSummary": "Plan de simulación validado: 2 semillas ({seedA}, {seedB}), {updates} actualizaciones, ciclo de vida de 64 ciclos, auditoría 3/3 mutaciones y sellado GnomLedger -> {outPath}",
+    "verifyTitle": "Verificación criptográfica de GnomLedger y recibo RCPT-1410",
+    "verifyOk": "Resumen del recibo y cadena SHA-256 + AES-256-GCM verificados ({blocks} bloques).",
+    "verifyFailed": "Verificación fallida: {reason}",
+    "portsTitle": "Auditoría del registro maestro de puertos sin superposición VEKLOM",
+    "portsOk": "Sin colisiones en {divisions} divisiones ({ports} puertos bloqueados).",
+    "smokeTitle": "Prueba de humo en vivo de Command Factory v3 (:{port})",
+    "smokeOk": "Las {checks} verificaciones en :{port} pasaron (COOP/COEP + WebSocket + descubrimiento IA/SEO + Seqlock + HTTP 423 + PQC/Arriendo/Transporte).",
+    "relayTitle": "Relevo de turno Sigue-al-Sol (4–6 h)",
+    "transportTitle": "Evaluación de frontera de transporte endurecida",
+    "pqcTitle": "Agilidad poscuántica RCU + EBR",
+    "leaseTitle": "Ventana de descubrimiento en modo Studio de doble arriendo (pico 120 m / tope 180 m)",
+    "portCollision": "Colisión de puerto bloqueada: {reason}",
+    "missingReceipt": "Archivo de recibo no encontrado en {path}. Ejecute 'rcpt-1410 prove' primero.",
+    "errorPrefix": "Error",
+    "writtenTo": "Recibo sellado escrito en {path}",
+    "ledgerWrittenTo": "Libro de auditoría agregado en {path}"
+  },
+  "labels": {
+    "verdict": "Veredicto",
+    "decision": "Decisión",
+    "sabBytes": "Huella SAB",
+    "cacheLine": "Alineación de línea de caché",
+    "channels": "Canales continuos",
+    "ringCapacity": "Capacidad del anillo",
+    "legacyP99": "P99 JSON heredado",
+    "sabP99": "P99 SAB sin copia",
+    "sabP50Read": "Lectura p50 SAB",
+    "legacyHeapDelta": "Delta de montículo heredado",
+    "sabHeapDelta": "Delta estable SAB",
+    "tearingRate": "Tasa de desgarro visual",
+    "timestampLoss": "Truncamiento marca temporal (>2^53-1)",
+    "mutationKillRate": "Tasa de eliminación de mutaciones",
+    "seedDrift": "Deriva entre dos semillas",
+    "lifecycleLeak": "Fuga de contexto/memoria",
+    "estopHalt": "Detención de emergencia en hilo activo",
+    "lttbCompression": "Compresión LTTB",
+    "receiptDigest": "Resumen SHA-256 del recibo",
+    "yes": "SÍ",
+    "no": "NO",
+    "pass": "APROBADO",
+    "fail": "FALLÓ",
+    "killed": "ELIMINADA",
+    "survived": "SOBREVIVIÓ"
+  },
+  "tokens": {
+    "execVerified": "EXECUTION.VERIFIED",
+    "execActive": "EXECUTION.ACTIVE",
+    "execDegraded": "EXECUTION.DEGRADED",
+    "execFailed": "EXECUTION.FAILED",
+    "transportVerified": "TRANSPORT.VERIFIED",
+    "transportDegraded": "TRANSPORT.DEGRADED",
+    "authorityVerified": "AUTHORITY.VERIFIED",
+    "authorityDegraded": "AUTHORITY.DEGRADED",
+    "authorityFailed": "AUTHORITY.FAILED",
+    "discoveryVerified": "DISCOVERY.VERIFIED",
+    "discoveryPresent": "DISCOVERY.PRESENT"
+  },
+  "ui": {
+    "brand": "VEKLOM v3",
+    "pageTitle": "Fábrica de Comandos Modular Veklom v3 — Ejecución Seqlock",
+    "unavailable": "NO DISPONIBLE",
+    "topbar": {
+      "onboardBtn": "Inicio 28s",
+      "relayBtn": "Relevo (4–6h)",
+      "resetBtn": "Restablecer",
+      "estopBtn": "PARADA · 423",
+      "gridLabel": "Preajuste de cuadrícula",
+      "layerLabel": "Capa del inspector",
+      "localeLabel": "Idioma",
+      "coiChecking": "COI: verificando",
+      "coiActive": "COI: ACTIVO · SAB EN VIVO",
+      "coiFallback": "COI: RESPALDO LOCAL",
+      "sabPrefix": "SAB: Seqlock",
+      "grids": {
+        "midnight-slate": "Pizarra medianoche",
+        "drafting-green": "Verde técnico",
+        "clean-obsidian": "Obsidiana limpia",
+        "blueprint-steel": "Acero plano"
+      },
+      "layers": {
+        "layer0": "Capa 0 · Operador",
+        "layer1": "Capa 1 · Constructor",
+        "layer2": "Capa 2 · Sistemas"
+      }
+    },
+    "dock": {
+      "moveWire": "Mover / Conectar",
+      "inkDraw": "Dibujar tinta",
+      "clearInk": "Borrar tinta",
+      "perturb": "Deriva viento",
+      "exportJson": "Exportar JSON",
+      "inspector": "Inspector",
+      "swatches": {
+        "oceanBlue": "Azul océano",
+        "warmGold": "Oro cálido",
+        "mintGreen": "Verde menta",
+        "brightPink": "Rosa vivo",
+        "chalkWhite": "Blanco tiza"
+      }
+    },
+    "capsules": {
+      "capPerimeter": "Perímetro soberano · IEEE 2874",
+      "capSeqlock": "Anillo Seqlock SAB y LTTB",
+      "capManifold": "Superficie 3D frecuencia y contención",
+      "capStability": "Estabilidad 5 ejes y procedencia Art. 14",
+      "flipAB": "A / B",
+      "flipBA": "B / A",
+      "clone": "Clonar",
+      "min": "Min",
+      "restore": "Max",
+      "close": "Cerrar",
+      "unmount": "Desmontar",
+      "wirePortTitle": "Arrastra o pulsa Intro para conectar el bus magnético",
+      "slotRead": "LECT.",
+      "slotIdle": "REPOSO",
+      "slotSeqLabel": "RANURA / S",
+      "tearsLabel": "DESGARR.",
+      "stateLabel": "ESTADO",
+      "safe": "SEGURO",
+      "drift": "DERIVA",
+      "revert": "REVERTIR",
+      "lock423": "BLOQ 423",
+      "art14DistTitle": "DIST. ART. 14(4)(b)",
+      "low": "Bajo",
+      "med": "Medio",
+      "high": "Alto"
+    },
+    "cues": {
+      "discovery": "Descubrimiento",
+      "authority": "Autoridad",
+      "execution": "Ejecución",
+      "transport": "Transporte",
+      "system": "Sistema",
+      "conditions": {
+        "unknown": "Desconocido",
+        "active": "Activo",
+        "present": "Presente (sin verificar)",
+        "verified": "Verificado",
+        "degraded": "Degradado",
+        "failed": "Fallido"
+      },
+      "liveness": {
+        "healthy": "Saludable",
+        "waiting": "Esperando",
+        "stalled": "Estancado",
+        "disconnected": "Desconectado"
+      }
+    },
+    "layers": {
+      "layer0Desc": "Vista de operador: estado claro en lenguaje sencillo, señales de seguridad y parada de emergencia.",
+      "layer1Desc": "Vista de constructor: cableado de cápsulas, límites de transporte, agilidad PQC y arriendo Studio.",
+      "layer2Desc": "Vista de sistemas: desplazamientos SAB, barreras ISA, enlaces CLI/SDK/MCP y JSON Shadow-Mirror."
+    },
+    "modals": {
+      "onboard": {
+        "title": "Inicio en 28 segundos · Rol, Estilo, En vivo",
+        "subtitle": "El modo Studio y el modo Watch comparten las mismas plantillas validadas.",
+        "stepRole": "1. Perfil de rol",
+        "stepPack": "2. Paquete vertical",
+        "stepGrid": "3. Cuadrícula visual",
+        "accuracyLabel": "Precisión Studio (%)",
+        "latencyLabel": "Latencia de anulación (ms)",
+        "launchBtn": "Cambiar a modo Watch en vivo",
+        "closeBtn": "Cerrar",
+        "tiers": {
+          "t1": "Nivel 1 — Operador de triaje",
+          "t2": "Nivel 2 — Especialista intersistemas",
+          "t3": "Nivel 3 — Aprobación crítica"
+        },
+        "packs": {
+          "sre": "Guardia nocturna SRE (OTel)",
+          "payment": "Rieles de pago (ISO 20022 / FIX)",
+          "ai": "Flota de agentes IA (WebTransport)"
+        }
+      },
+      "relay": {
+        "title": "Relevo Sigue-al-Sol (4–6 h) y Libro Artículo 14",
+        "subtitle": "Traspaso automatizado APAC -> EMEA -> AMER sellado en GnomLedger (RFC 8785 + AES-256-GCM AAD).",
+        "fromRegion": "Región de origen",
+        "shiftHours": "Duración del turno (4–6 h)",
+        "operatorId": "ID del operador",
+        "pendingExceptions": "Excepciones pendientes",
+        "m2mAbsorbed": "Eventos M2M absorbidos",
+        "verifyLedgerBtn": "Verificar GnomLedger",
+        "submitBtn": "Sellar resumen de relevo",
+        "closeBtn": "Cerrar",
+        "ready": "Listo.",
+        "studioLeaseTitle": "Arriendo de descubrimiento Studio (pico 120 m / tope 180 m)",
+        "elapsedMinLabel": "Minutos transcurridos",
+        "evalLeaseBtn": "Evaluar arriendo Studio"
+      },
+      "inspector": {
+        "title": "Inspector en cebolla · Diagnóstico de sistemas y constructor",
+        "closeBtn": "Cerrar",
+        "pqcSwapBtn": "Rotar ranura PQC (RCU+EBR)",
+        "transportEvalBtn": "Sondear límites CQC y GAS",
+        "blueprintValidateBtn": "Validar plano (Shadow-Mirror)"
+      }
+    },
+    "contextMenu": {
+      "toggleDraw": "Alternar modo lápiz de tinta",
+      "clonePerimeter": "Clonar cápsula perímetro",
+      "flipAll": "Alternar todas las vistas A / B",
+      "perturb": "Inyectar perturbación de viento",
+      "openOnboard": "Abrir inicio 28 s",
+      "openRelay": "Abrir relevo Sigue-al-Sol",
+      "exportJson": "Exportar plano espacial JSON"
+    },
+    "toasts": {
+      "estopLatched": "Parada de emergencia activada (HTTP 423).",
+      "resetAccepted": "Restablecimiento nivel 3 aceptado.",
+      "cloned": "Cápsula clonada sobre el mismo búfer Seqlock.",
+      "exported": "Plano del espacio v3 exportado como JSON.",
+      "perturbed": "Perturbación de viento inyectada en Seqlock en vivo.",
+      "capExceeded": "Límite de 16 cápsulas WebGL/Canvas alcanzado.",
+      "blueprintValid": "Plano validado por Shadow-Mirror.",
+      "blueprintInvalid": "Shadow-Mirror rechazó el plano inválido.",
+      "pqcSwapped": "Ranura PQC RCU rotada sin interrupción.",
+      "leaseOptimal": "Arriendo Studio en ventana óptima de descubrimiento.",
+      "leaseCheckpoint": "Arriendo Studio superó 120 m — punto de control recomendado.",
+      "leaseCapped": "Tope de 180 m alcanzado — reinicio de contexto requerido.",
+      "unmounted": "Cápsula desmontada limpiamente.",
+      "localeLoaded": "Idioma cambiado a español (es)."
+    },
+    "errors": {
+      "httpError": "Error en la solicitud (HTTP {status}): {message}",
+      "networkError": "Error de comunicación de red: {message}",
+      "estopBlocked": "Bloqueado por parada de emergencia activa (HTTP 423).",
+      "validationFailed": "Error de validación: {reason}",
+      "unavailable": "Sensor de telemetría o datos VDR no disponibles."
+    }
+  }
+}

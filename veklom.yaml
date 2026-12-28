@@ -1,0 +1,291 @@
+# ============================================================
+# VEKLOM CORPORATE REPOSITORY MANIFEST
+# Standard: VGS-004
+# Schema Version: 1.0.0-draft
+# ============================================================
+
+schema:
+  id: "VGS-004"
+  version: "1.0.0-draft"
+  manifest_type: "corporate-product"
+  visibility: "public"
+  validation_status: "PENDING"
+  last_reviewed: "2026-12-28"
+
+organization:
+  legal_name: "Veklom Inc."
+  brand_name: "VEKLOM"
+  jurisdiction: "CA"
+  province: "ON"
+  governing_statute: "Canada Business Corporations Act"
+  incorporation:
+    status: "REPORTED"
+    corporation_number: null
+    verification_status: "PENDING"
+    evidence_reference: null
+  website: "https://veklom.com"
+  tagline: "Where Cloud Meets Its Private Side."
+  government_affiliation:
+    claimed: false
+    endorsement_claimed: false
+
+product:
+  id: "VKLM-MCF-001"
+  name: "Modular Command Factory by Veklom"
+  slug: "modular-command-factory"
+  division: "Spatial Command & Runtime Governance"
+  category: "Governed Execution & Telemetry Runtime"
+  summary: "Dual-layer spatial command shell and zero-copy Seqlock runtime with fail-closed HTTP 423 governance and tamper-evident receipts."
+  description: >
+    Modular Command Factory separates a calm, zero-tab human spatial stage from a
+    deterministic machine-to-machine execution engine backed by a two-thread
+    Seqlock SharedArrayBuffer runtime, epoch-fenced HTTP 423 emergency stops,
+    RFC 8785 (JCS) + AES-256-GCM hash-chained ledger verification, SCITT/Vaara/Sello
+    receipt primitives, and constrained-edge PQC routing policy.
+  version: "0.3.0-rcpt1410"
+  development_status: "IMPLEMENTED"
+  commercial_status: "PILOT"
+  canonical_url: "https://veklom.com"
+  documentation_url: "https://github.com/veklom-dev/modular-command-factory"
+  audiences:
+    - "DEVELOPERS"
+    - "ENTERPRISE_EVALUATORS"
+  intended_use_cases:
+    - "Zero-copy high-frequency telemetry visualization"
+    - "Fail-closed epoch-fenced emergency stops and audit verification"
+    - "Governed MCP/SDK/CLI orchestration alongside Agent In A Box"
+  excluded_use_cases:
+    - "Unverified safety-critical hardware control without external audit"
+    - "Claiming native ML-DSA-65 or hardware TEE attestation on hosts lacking OpenSSL/TEE support"
+
+repository:
+  id: "VKLM-REPO-MCF-001"
+  name: "modular-command-factory"
+  url: "https://github.com/veklom-dev/modular-command-factory"
+  classification: "SOURCE"
+  visibility: "PUBLIC"
+  implementation_access: "PUBLIC"
+  source_code_included: true
+  binaries_included: false
+  default_branch: "main"
+  documentation:
+    readme: "README.md"
+    architecture: "docs/ARCHITECTURE.md"
+    limitations: "docs/EVIDENCE_FIRST_AUDIT_2026-12-20.md"
+    reproducibility: "docs/DEMO_001_STATUS.md"
+    evidence_register: "data/rcpt-1410-verified.json"
+
+capabilities:
+  registry: "capabilities.json"
+  entries:
+    - id: "VKLM-CAP-001"
+      name: "Two-Thread Seqlock SharedArrayBuffer Runtime"
+      description: "64B/128B cache-line-isolated Seqlock double-buffer with BigInt64Array nanosecond timestamps and LTTB downsampling."
+      status: "VERIFIED"
+      evidence_ids: ["VKLM-EVD-001"]
+      supported_versions: ["0.3.0-rcpt1410"]
+      supported_environments: ["Node.js 22 LTS (win32 x64)"]
+      falsification_condition: "Observed tearing rate > 0% or P99 frame latency >= 2.0 ms in burst test."
+      last_verified: "2026-12-27"
+    - id: "VKLM-CAP-002"
+      name: "Epoch-Fenced HTTP 423 E-Stop & RFC 8785 Ledger"
+      description: "Monotonic epoch gate returning HTTP 423 on stale/replayed stops, sealed into an AES-256-GCM + SHA-256 hash-chained ledger."
+      status: "VERIFIED"
+      evidence_ids: ["VKLM-EVD-002"]
+      supported_versions: ["0.3.0-rcpt1410"]
+      supported_environments: ["Node.js 22 LTS (win32 x64)"]
+      falsification_condition: "Any stale epoch accepted or tampered ledger block passes verify."
+      last_verified: "2026-12-27"
+    - id: "VKLM-CAP-003"
+      name: "SCITT / Vaara / Sello / 2cVM Manifest Software Layer"
+      description: "Zero-dependency software implementation of RFC 9942 Merkle inclusion proofs, Vaara backLink pairs, Sello Ed25519 receipts, and 2cVM manifest binding."
+      status: "IMPLEMENTED"
+      evidence_ids: ["VKLM-EVD-003"]
+      supported_versions: ["0.3.0-rcpt1410"]
+      supported_environments: ["Node.js 22 LTS (win32 x64)"]
+      falsification_condition: "Any flipped proof side, completeness gap, or cross-key forgery accepted."
+      last_verified: "2026-12-23"
+    - id: "VKLM-CAP-004"
+      name: "Native ML-DSA-65 / AMD SEV-SNP / Firecracker / RP2040 Hardware"
+      description: "Requires OpenSSL PQC or Linux KVM TEE / physical RP2040 hardware."
+      status: "PLANNED"
+      evidence_ids: []
+      supported_versions: []
+      supported_environments: []
+      falsification_condition: "Claimed live on host where probe returns false."
+      last_verified: null
+
+limitations:
+  registry: "limitations.json"
+  entries:
+    - id: "VKLM-LIM-001"
+      description: "Host OpenSSL 3.5.9 supports Ed25519/X25519 only; ML-DSA-65 and ML-KEM-768 are unavailable locally."
+      impact: "Production lattice signing requires linking native liboqs, @noble/post-quantum, or Rust fips204."
+      mitigation: "doctor command reports capability flags honestly without fabricating PQC claims."
+      status: "OPEN"
+      last_reviewed: "2026-12-27"
+    - id: "VKLM-LIM-002"
+      description: "AMD SEV-SNP, Firecracker microVM, Wasmtime TEE, and physical RP2040 benchmarks are unavailable on Windows x64."
+      impact: "2cVM and RP2040 modules operate as software validators/policies only."
+      mitigation: "Flags honestly report amdSevSnp=false, firecracker=false, wasmtime=false, measuredOnHost=false."
+      status: "OPEN"
+      last_reviewed: "2026-12-27"
+
+verification:
+  overall_status: "VERIFIED_LOCAL"
+  reproducibility:
+    documented: true
+    independently_reproduced: false
+    instructions: "README.md#09-reproducibility--evidence"
+  evidence_registry: "evidence.json"
+  evidence:
+    - id: "VKLM-EVD-001"
+      claim_id: "VKLM-CAP-001"
+      status: "VERIFIED"
+      evidence_type: "BENCHMARK_AND_TEST_REPORT"
+      artifact_url: "data/rcpt-1410-verified.json"
+      artifact_sha256: "f22d2f86199725d065e311eb14b7f6e440a255567713b8223a13e507df16390f"
+      source_commit: null
+      environment_reference: "win32 x64, Node v22.23.5"
+      test_date: "2026-12-27"
+      independent_verification: false
+    - id: "VKLM-EVD-002"
+      claim_id: "VKLM-CAP-002"
+      status: "VERIFIED"
+      evidence_type: "HASH_CHAIN_LEDGER"
+      artifact_url: "data/gnom-ledger.jsonl"
+      artifact_sha256: "37114f5913949984b883eade3cd17c54ae082dd032d7793d0abbda577fe8f448"
+      source_commit: null
+      environment_reference: "win32 x64, Node v22.23.5"
+      test_date: "2026-12-27"
+      independent_verification: false
+    - id: "VKLM-EVD-003"
+      claim_id: "VKLM-CAP-003"
+      status: "VERIFIED"
+      evidence_type: "TEST_REPORT"
+      artifact_url: "test/v4v5Falsification.test.mjs"
+      artifact_sha256: null
+      source_commit: null
+      environment_reference: "win32 x64, Node v22.23.5"
+      test_date: "2026-12-23"
+      independent_verification: false
+
+security:
+  policy: "SECURITY.md"
+  threat_model: "docs/ARCHITECTURE.md"
+  vulnerability_reporting:
+    method: "PRIVATE_DISCLOSURE"
+    contact_url: "https://veklom.com"
+  controls:
+    authentication_documented: true
+    authorization_documented: true
+    audit_logging_documented: true
+    dependency_review_enabled: false
+    secret_scanning_enabled: false
+  certifications:
+    claimed: []
+
+privacy:
+  policy_url: null
+  personal_data_processed: false
+  data_residency_claimed: false
+  storage_regions: []
+  retention_policy_documented: false
+  deletion_policy_documented: false
+  regulatory_references:
+    - framework: "PIPEDA"
+      status: "DESIGN_CONSIDERATION"
+    - framework: "Quebec Law 25"
+      status: "DESIGN_CONSIDERATION"
+  compliance_certification_claimed: false
+
+intellectual_property:
+  portfolio_classification: "VEKLOM_TECHNOLOGY_PORTFOLIO"
+  ownership_status: "PENDING_VERIFICATION"
+  chain_of_title:
+    verified: false
+    confidential_record_reference: null
+  patents:
+    status: "NOT_DECLARED"
+    public_references: []
+  trademarks:
+    registration_claimed: false
+    public_references: []
+  third_party_rights:
+    reviewed: false
+    notices_file: "NOTICE.md"
+  disclosure:
+    public_summary_allowed: true
+    confidential_material_included: false
+
+licensing:
+  license_status: "PENDING_REVIEW"
+  license_identifier: "Proprietary / Evaluation"
+  license_file: "LICENSE"
+  open_source: false
+  commercial_license_available: true
+  commercial_contact_url: "https://veklom.com"
+  third_party_notices: "NOTICE.md"
+  rights_granted_by_manifest: false
+
+commercial:
+  availability: "PILOT"
+  intended_markets: ["Enterprise Infrastructure", "Regulated Operations", "AI Governance"]
+  commercial_use_cases: ["Spatial Telemetry Command Center", "Governed AI Execution"]
+  evaluation_program:
+    available: true
+    application_url: "https://veklom.com"
+  partnerships:
+    inquiries_accepted: true
+    contact_url: "https://veklom.com"
+  procurement:
+    documentation_available: false
+    contact_url: "https://veklom.com"
+  machine_to_machine:
+    discovery_enabled: true
+    transactions_enabled: false
+    public_catalog_url: null
+    authorized_api_url: null
+    authentication_required: true
+    execution_authority_granted: false
+
+governance:
+  corporate_standard: "VGS-004"
+  compliance_level: "DRAFT"
+  repository_owner: "veklom-dev"
+  technical_maintainer: "Veklom Inc."
+  release_authority: "Veklom Inc."
+  approvals:
+    technical: "PENDING"
+    security: "PENDING"
+    legal: "PENDING"
+    corporate: "PENDING"
+
+legal:
+  incorporation_disclaimer: >
+    Federal incorporation under the Canada Business Corporations Act does not
+    constitute Government of Canada endorsement, regulatory certification,
+    patent protection, trademark registration, automatic intellectual property
+    assignment, or a guarantee of technical or commercial performance.
+  government_endorsement_claimed: false
+  regulatory_certification_claimed: false
+  legal_advice_provided: false
+  copyright:
+    year: 2026
+    verified_rights_holder: "Veklom Inc."
+    notice: "Copyright © 2026 Veklom Inc. All rights reserved except as expressly permitted by applicable licenses."
+  applicable_license: "LICENSE"
+  disclaimer_review_status: "PENDING_COUNSEL_REVIEW"
+
+manifest:
+  version: "1.0.0-draft"
+  generated_at: "2026-12-28T00:00:00Z"
+  updated_at: "2026-12-28T00:00:00Z"
+  source_of_truth: "CORPORATE_REGISTRY"
+  approved_for_publication: false
+  validation:
+    schema_passed: false
+    links_passed: false
+    claims_passed: false
+    ip_review_passed: false
+    security_review_passed: false

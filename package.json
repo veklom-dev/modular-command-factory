@@ -1,0 +1,37 @@
+{
+  "name": "@veklom/rcpt-1410-proof",
+  "version": "1.4.10",
+  "description": "Headless multi-threaded SPSC Double-Buffered SharedArrayBuffer, LTTB, Epoch-Fenced E-Stop, and 3/3 Mutation Kill verification suite for Veklom Audit Recording RCPT-1410",
+  "type": "module",
+  "main": "./src/rcpt1410Proof.mjs",
+  "bin": {
+    "rcpt-1410": "./bin/rcpt-1410.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "prove": "node bin/rcpt-1410.mjs prove",
+    "bench": "node bin/rcpt-1410.mjs bench",
+    "mutate": "node bin/rcpt-1410.mjs mutate",
+    "verify": "node bin/rcpt-1410.mjs verify",
+    "doctor": "node bin/rcpt-1410.mjs doctor",
+    "serve": "node bin/rcpt-1410.mjs serve",
+    "mcp": "node bin/rcpt-1410.mjs mcp",
+    "relay": "node bin/rcpt-1410.mjs relay",
+    "ports": "node bin/rcpt-1410.mjs ports",
+    "smoke": "node bin/rcpt-1410.mjs smoke"
+  },
+  "keywords": [
+    "veklom",
+    "rcpt-1410",
+    "sharedarraybuffer",
+    "spsc",
+    "lttb",
+    "atomics",
+    "gnomledger"
+  ],
+  "license": "UNLICENSED",
+  "private": true
+}

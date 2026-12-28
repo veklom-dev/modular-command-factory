@@ -1,0 +1,251 @@
+{
+  "meta": {
+    "locale": "en-CA",
+    "language": "Canadian English"
+  },
+  "cli": {
+    "title": "Veklom RCPT-1410 Zero-Copy SPSC Proof Suite",
+    "usage": "Usage: rcpt-1410 <prove|bench|mutate|estop|verify|doctor|serve|mcp|relay|ports|smoke|transport|pqc|lease> [--json] [--dry-run] [--locale en-CA|fr-CA|es] [--rate <n>] [--updates <n>] [--ledger <path>] [--out <path>]",
+    "unknownCommand": "Unknown command: {command}",
+    "dryRunNotice": "[DRY-RUN] Preview only — no receipt or ledger files will be written.",
+    "doctorTitle": "Host Runtime & Hardware Capability Check",
+    "benchTitle": "RCPT-1410 Disproving Experiment (Legacy JSON vs. Double-Buffered SAB)",
+    "mutateTitle": "RCPT-1410 Adversarial Mutation Audit (3/3 Kill Gate)",
+    "estopTitle": "Authoritative Epoch-Fenced Emergency Stop Gate",
+    "estopLatched": "Emergency stop latched at epoch {epoch}; subsequent mutations return HTTP 423 Locked.",
+    "estopDenied": "Command denied by monotonic epoch fence (HTTP {status}): {code}",
+    "proveTitle": "RCPT-1410 Two-Seed Deterministic Proof & Receipt Seal",
+    "proveDryRunSummary": "Dry-run plan validated: 2 seeds ({seedA}, {seedB}), {updates} updates/run, 64-cycle lifecycle check, 3/3 mutation audit, disproving experiment, and GnomLedger seal -> {outPath}",
+    "verifyTitle": "GnomLedger & RCPT-1410 Cryptographic Chain Verification",
+    "verifyOk": "Receipt digest and SHA-256 + AES-256-GCM ledger chain verified ({blocks} blocks).",
+    "verifyFailed": "Verification failed: {reason}",
+    "portsTitle": "VEKLOM Master Zero-Overlap Port Registry Audit",
+    "portsOk": "Zero collisions across {divisions} divisions ({ports} locked ports).",
+    "smokeTitle": "Command Factory v3 Live Smoke Test (:{port})",
+    "smokeOk": "All {checks} smoke checks passed on :{port} (COOP/COEP + WebSocket + AI/SEO discovery + Seqlock + HTTP 423 + PQC/Lease/Transport).",
+    "relayTitle": "Follow-the-Sun Shift Relay Handover (4–6h)",
+    "transportTitle": "Sieve-Hardened Transport Boundary Evaluation",
+    "pqcTitle": "RCU + EBR Post-Quantum Algorithm Agility",
+    "leaseTitle": "Dual-Lease Studio Discovery Window (120m Peak / 180m Cap)",
+    "portCollision": "Port collision blocked: {reason}",
+    "missingReceipt": "Receipt file not found at {path}. Run 'rcpt-1410 prove' first.",
+    "errorPrefix": "Error",
+    "writtenTo": "Sealed receipt written to {path}",
+    "ledgerWrittenTo": "Audit ledger appended to {path}"
+  },
+  "labels": {
+    "verdict": "Verdict",
+    "decision": "Decision",
+    "sabBytes": "SAB Footprint",
+    "cacheLine": "Cache-Line Alignment",
+    "channels": "Rolling Channels",
+    "ringCapacity": "Ring Capacity",
+    "legacyP99": "Legacy JSON P99",
+    "sabP99": "Zero-Copy SAB P99",
+    "sabP50Read": "SAB p50 Read",
+    "legacyHeapDelta": "Legacy Heap Delta",
+    "sabHeapDelta": "SAB Steady-State Delta",
+    "tearingRate": "Visual Tearing Rate",
+    "timestampLoss": "Timestamp Truncation (>2^53-1)",
+    "mutationKillRate": "Mutation Kill Rate",
+    "seedDrift": "Two-Seed Replay Drift",
+    "lifecycleLeak": "Lifecycle Context/Memory Leak",
+    "estopHalt": "Live Worker E-Stop Halt",
+    "lttbCompression": "LTTB Compression",
+    "receiptDigest": "Receipt SHA-256",
+    "yes": "YES",
+    "no": "NO",
+    "pass": "PASS",
+    "fail": "FAIL",
+    "killed": "KILLED",
+    "survived": "SURVIVED"
+  },
+  "tokens": {
+    "execVerified": "EXECUTION.VERIFIED",
+    "execActive": "EXECUTION.ACTIVE",
+    "execDegraded": "EXECUTION.DEGRADED",
+    "execFailed": "EXECUTION.FAILED",
+    "transportVerified": "TRANSPORT.VERIFIED",
+    "transportDegraded": "TRANSPORT.DEGRADED",
+    "authorityVerified": "AUTHORITY.VERIFIED",
+    "authorityDegraded": "AUTHORITY.DEGRADED",
+    "authorityFailed": "AUTHORITY.FAILED",
+    "discoveryVerified": "DISCOVERY.VERIFIED",
+    "discoveryPresent": "DISCOVERY.PRESENT"
+  },
+  "ui": {
+    "brand": "VEKLOM v3",
+    "pageTitle": "Veklom Modular Command Factory v3 — Seqlock Runtime",
+    "unavailable": "UNAVAILABLE",
+    "topbar": {
+      "onboardBtn": "28s Launch",
+      "relayBtn": "Relay (4–6h)",
+      "resetBtn": "Reset",
+      "estopBtn": "E-STOP · 423",
+      "gridLabel": "Drafting Grid Preset",
+      "layerLabel": "Inspector Onion Layer",
+      "localeLabel": "Locale",
+      "coiChecking": "COI: checking",
+      "coiActive": "COI: ACTIVE · SAB LIVE",
+      "coiFallback": "COI: LOCAL FALLBACK",
+      "sabPrefix": "SAB: Seqlock",
+      "grids": {
+        "midnight-slate": "Midnight Slate",
+        "drafting-green": "Drafting Green",
+        "clean-obsidian": "Clean Obsidian",
+        "blueprint-steel": "Blueprint Steel"
+      },
+      "layers": {
+        "layer0": "Layer 0 · Operator",
+        "layer1": "Layer 1 · Builder",
+        "layer2": "Layer 2 · Systems"
+      }
+    },
+    "dock": {
+      "moveWire": "Move / Wire",
+      "inkDraw": "Ink Draw",
+      "clearInk": "Clear Ink",
+      "perturb": "Wind Drift",
+      "exportJson": "Export JSON",
+      "inspector": "Inspector",
+      "swatches": {
+        "oceanBlue": "Ocean Blue",
+        "warmGold": "Warm Gold",
+        "mintGreen": "Mint Green",
+        "brightPink": "Bright Pink",
+        "chalkWhite": "Chalk White"
+      }
+    },
+    "capsules": {
+      "capPerimeter": "Sovereign Perimeter · IEEE 2874",
+      "capSeqlock": "Seqlock SAB Ring & LTTB",
+      "capManifold": "3D Frequency & Contention Manifold",
+      "capStability": "5-Axis Stability & Art. 14 Provenance",
+      "flipAB": "A / B",
+      "flipBA": "B / A",
+      "clone": "Clone",
+      "min": "Min",
+      "restore": "Max",
+      "close": "Close",
+      "unmount": "Unmount",
+      "wirePortTitle": "Drag or press Enter to wire magnetic bus",
+      "slotRead": "READ",
+      "slotIdle": "IDLE",
+      "slotSeqLabel": "SLOT / S",
+      "tearsLabel": "TEARS",
+      "stateLabel": "STATE",
+      "safe": "SAFE",
+      "drift": "DRIFT",
+      "revert": "REVERT",
+      "lock423": "423 LOCK",
+      "art14DistTitle": "ART. 14(4)(b) DIST",
+      "low": "Low",
+      "med": "Med",
+      "high": "High"
+    },
+    "cues": {
+      "discovery": "Discovery",
+      "authority": "Authority",
+      "execution": "Execution",
+      "transport": "Transport",
+      "system": "System",
+      "conditions": {
+        "unknown": "Unknown",
+        "active": "Active",
+        "present": "Present (unverified)",
+        "verified": "Verified",
+        "degraded": "Degraded",
+        "failed": "Failed"
+      },
+      "liveness": {
+        "healthy": "Healthy",
+        "waiting": "Waiting",
+        "stalled": "Stalled",
+        "disconnected": "Disconnected"
+      }
+    },
+    "layers": {
+      "layer0Desc": "Operator view: clear plain-English status, live safety cues, and one-click Emergency Stop.",
+      "layer1Desc": "Builder view: capsule wiring, transport boundary checks, PQC algorithm agility, and Studio lease controls.",
+      "layer2Desc": "Systems view: raw Seqlock SAB offsets, ISA memory barriers, CLI/SDK/MCP bindings, and Shadow-Mirror JSON."
+    },
+    "modals": {
+      "onboard": {
+        "title": "28-Second Launch · Role, Look, Live",
+        "subtitle": "Studio Mode and Watch Mode share identical validated canvas templates.",
+        "stepRole": "1. Role Preset",
+        "stepPack": "2. Vertical Pack",
+        "stepGrid": "3. Visual Grid",
+        "accuracyLabel": "Studio Accuracy (%)",
+        "latencyLabel": "Override Latency (ms)",
+        "launchBtn": "Flip to Live Watch Mode",
+        "closeBtn": "Close",
+        "tiers": {
+          "t1": "Tier 1 — Triage Operator",
+          "t2": "Tier 2 — Cross-System Specialist",
+          "t3": "Tier 3 — Critical Sign-Off"
+        },
+        "packs": {
+          "sre": "SRE Over-Night Watch (OTel)",
+          "payment": "Payment Rails (ISO 20022 / FIX)",
+          "ai": "AI Worker Fleet (WebTransport)"
+        }
+      },
+      "relay": {
+        "title": "4–6 Hour Follow-the-Sun Relay & Article 14 Ledger",
+        "subtitle": "APAC -> EMEA -> AMER automated handover digest sealed into GnomLedger (RFC 8785 + AES-256-GCM AAD).",
+        "fromRegion": "From Region",
+        "shiftHours": "Shift Length (4–6h)",
+        "operatorId": "Operator ID",
+        "pendingExceptions": "Pending Exceptions",
+        "m2mAbsorbed": "M2M Absorbed Count",
+        "verifyLedgerBtn": "Verify GnomLedger",
+        "submitBtn": "Seal Handover Digest",
+        "closeBtn": "Close",
+        "ready": "Ready.",
+        "studioLeaseTitle": "Studio Mode Discovery Lease (120m peak / 180m cap)",
+        "elapsedMinLabel": "Elapsed Minutes",
+        "evalLeaseBtn": "Evaluate Studio Lease"
+      },
+      "inspector": {
+        "title": "Inspector Onion · Systems & Builder Diagnostics",
+        "closeBtn": "Close",
+        "pqcSwapBtn": "Rotate PQC Slot (RCU+EBR)",
+        "transportEvalBtn": "Probe CQC & GAS Boundaries",
+        "blueprintValidateBtn": "Validate Blueprint (Shadow-Mirror)"
+      }
+    },
+    "contextMenu": {
+      "toggleDraw": "Toggle Ink Pencil Mode",
+      "clonePerimeter": "Clone Perimeter Capsule",
+      "flipAll": "Flip All A / B Views",
+      "perturb": "Inject Wind Drift Perturbation",
+      "openOnboard": "Open 28s Onboarding",
+      "openRelay": "Open Follow-the-Sun Relay",
+      "exportJson": "Export Workspace Blueprint JSON"
+    },
+    "toasts": {
+      "estopLatched": "E-Stop latched (HTTP 423 Locked). Producer halted.",
+      "resetAccepted": "Tier-3 reset accepted. Producer resumed.",
+      "cloned": "Capsule cloned onto shared Seqlock slot.",
+      "exported": "Workspace blueprint v3 exported as JSON.",
+      "perturbed": "Wind drift perturbation injected into live Seqlock.",
+      "capExceeded": "WebGL/Canvas capsule cap (16) reached.",
+      "blueprintValid": "Shadow-Mirror blueprint validated.",
+      "blueprintInvalid": "Shadow-Mirror rejected invalid blueprint.",
+      "pqcSwapped": "PQC RCU slot rotated cleanly.",
+      "leaseOptimal": "Studio lease in optimal discovery window.",
+      "leaseCheckpoint": "Studio lease past 120m peak — checkpoint recommended.",
+      "leaseCapped": "Studio lease hit 180m hard cap — context reset required.",
+      "unmounted": "Capsule unmounted cleanly.",
+      "localeLoaded": "Locale switched to Canadian English (en-CA)."
+    },
+    "errors": {
+      "httpError": "Request failed (HTTP {status}): {message}",
+      "networkError": "Network communication error: {message}",
+      "estopBlocked": "Blocked by active E-Stop latch (HTTP 423).",
+      "validationFailed": "Validation failed: {reason}",
+      "unavailable": "Telemetry sensor or VDR data unavailable."
+    }
+  }
+}

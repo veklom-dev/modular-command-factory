@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="VEKLOM Master Mark">
+  <polygon points="32,4 58,19 58,45 32,60 6,45 6,19" fill="none" stroke="#0B4F6C" stroke-width="4" stroke-linejoin="miter"/>
+  <polyline points="20,22 14,25.5 14,38.5 20,42" fill="none" stroke="#06B6D4" stroke-width="2.2" stroke-linecap="square"/>
+  <polyline points="44,22 50,25.5 50,38.5 44,42" fill="none" stroke="#06B6D4" stroke-width="2.2" stroke-linecap="square"/>
+  <polygon points="19,20 26.5,20 32,36 37.5,20 45,20 34.8,46 29.2,46" fill="#0B4F6C"/>
+</svg>

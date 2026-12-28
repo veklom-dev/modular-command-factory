@@ -1,0 +1,348 @@
+{
+  "schema": "veklom.rcpt-1410.proof/v2",
+  "receiptId": "RCPT-1410",
+  "epoch": 1410,
+  "generatedAt": "2026-12-27T12:52:52.997Z",
+  "verdict": "PROMOTED_VERIFIED",
+  "vcsScore": 1,
+  "tokens": {
+    "execution": "EXECUTION.VERIFIED",
+    "transport": "TRANSPORT.VERIFIED",
+    "authority": "AUTHORITY.VERIFIED"
+  },
+  "hostInfo": {
+    "platform": "win32",
+    "arch": "x64",
+    "nodeVersion": "v22.23.5",
+    "cpuCount": 8,
+    "totalMemMb": 16112,
+    "freeMemMb": 1017,
+    "hardwareOrdering": {
+      "architecture": "x86-64",
+      "memoryModel": "Strong (TSO — Total Store Order)",
+      "loweredPrimitives": "MOV; LOCK-prefixed or XCHG for atomic RMW",
+      "barrierMechanism": "Implicit load/store ordering; MFENCE for sequentially consistent stores",
+      "recommendedStrideBytes": 128
+    },
+    "cryptoCapabilities": {
+      "nodeVersion": "v22.23.5",
+      "opensslVersion": "3.5.9",
+      "ed25519": true,
+      "x25519": true,
+      "mlDsa65": false,
+      "mlKem768": false,
+      "pqcNote": "HOST_OPENSSL_NO_ML_DSA_65_USING_ED25519_PLUS_ENVELOPE_SLOT"
+    }
+  },
+  "memoryLayout": {
+    "cacheLineStrideBytes": 64,
+    "prefetchStrideBytes": 128,
+    "seqPaddingBytes": 60,
+    "channels": 19,
+    "ringCapacity": 60000,
+    "totalSabBytes": 5041216,
+    "underFiveMbBudget": true
+  },
+  "gates": [
+    {
+      "name": "disprovingExperiment",
+      "passed": true,
+      "weight": 0.15
+    },
+    {
+      "name": "prefetch128bSeqlock",
+      "passed": true,
+      "weight": 0.08
+    },
+    {
+      "name": "twoSeedDeterminism",
+      "passed": true,
+      "weight": 0.08
+    },
+    {
+      "name": "lttbSpikePreservation",
+      "passed": true,
+      "weight": 0.08
+    },
+    {
+      "name": "lifecycleNoLeaks",
+      "passed": true,
+      "weight": 0.08
+    },
+    {
+      "name": "liveEstopHalt423",
+      "passed": true,
+      "weight": 0.13
+    },
+    {
+      "name": "mutationAudit3of3",
+      "passed": true,
+      "weight": 0.13
+    },
+    {
+      "name": "aissVdrChainAndArt14",
+      "passed": true,
+      "weight": 0.09
+    },
+    {
+      "name": "transportBoundarySieve",
+      "passed": true,
+      "weight": 0.06
+    },
+    {
+      "name": "pqcRcu49856Rotation",
+      "passed": true,
+      "weight": 0.06
+    },
+    {
+      "name": "dualLeaseWorkforce",
+      "passed": true,
+      "weight": 0.06
+    }
+  ],
+  "disprovingExperiment": {
+    "experiment": "RCPT-1410-DISPROVING-EXPERIMENT-V2",
+    "decisionRule": "KEEP if P99 frame latency < 2.0 ms AND tearing rate === 0%",
+    "decision": "KEEP_PROMOTED_VERIFIED",
+    "passed": true,
+    "cacheLineStride": 64,
+    "legacy": {
+      "architecture": "TIER_1_LEGACY_JSON_IPC_POSTMESSAGE",
+      "updatesProcessed": 10000,
+      "retainWindow": 6000,
+      "elapsedMs": 512.087,
+      "throughputPerSec": 19528,
+      "totalWireBytes": 3945903,
+      "heapDeltaBytes": 9871864,
+      "estimatedAllocationRateMbPerSec": 18.37,
+      "p50ParseMs": 0.012,
+      "p99ParseMs": 0.1297,
+      "timestampBitLossDetected": true,
+      "originalTimestampNs": "18014398509481985",
+      "decodedJsonNumber": "18014398509481984"
+    },
+    "sab": {
+      "architecture": "TIER_3_SPSC_SEQLOCK_SAB_64B",
+      "cacheLineStride": 64,
+      "hardwareProfile": {
+        "architecture": "x86-64",
+        "memoryModel": "Strong (TSO — Total Store Order)",
+        "loweredPrimitives": "MOV; LOCK-prefixed or XCHG for atomic RMW",
+        "barrierMechanism": "Implicit load/store ordering; MFENCE for sequentially consistent stores",
+        "recommendedStrideBytes": 128
+      },
+      "sabBytes": 5041216,
+      "heapDeltaBytes": 75168,
+      "producer": {
+        "type": "done",
+        "seed": 141001,
+        "cacheLineStride": 64,
+        "published": 50000,
+        "elapsedMs": 253.3,
+        "throughputPerSec": 197395,
+        "avgLockUs": 2.48,
+        "maxLockUs": 12511.2,
+        "haltedByEstop": false,
+        "haltTimestampNs": "0",
+        "lastTimestampNs": "18014399009481984",
+        "stateDigestInt": 3128824237
+      },
+      "consumer": {
+        "type": "done",
+        "cacheLineStride": 64,
+        "elapsedMs": 43.496,
+        "framesRendered": 4000,
+        "nonEmptyFrames": 4000,
+        "tearCount": 0,
+        "tearingRate": 0,
+        "totalRetries": 962,
+        "retriesExhausted": 1,
+        "totalDrained": 7168,
+        "p50ReadUs": 3.2,
+        "p95ReadUs": 5.4,
+        "p99ReadUs": 26.8,
+        "p50FrameMs": 0.004,
+        "p95FrameMs": 0.0106,
+        "p99FrameMs": 0.0498,
+        "maxFrameMs": 10.0509,
+        "lastFrameSeq": "7168",
+        "lastTimestampNs": "18014398581161984",
+        "lttbInputCount": 728,
+        "lttbOutputCount": 512,
+        "spikeReport": {
+          "rawSpikes": 0,
+          "preservedSpikes": 0,
+          "rawPeak": 1.3999865055084229,
+          "downPeak": 1.3999791145324707,
+          "compressionRatioPct": 29.67,
+          "spikePreserved": true
+        }
+      },
+      "p50ReadUs": 3.2,
+      "p99FrameMs": 0.0498,
+      "maxFrameMs": 10.0509,
+      "tearingRate": 0,
+      "tearCount": 0,
+      "throughputPerSec": 197395,
+      "timestampBitLossDetected": false,
+      "exactTimestampSample": "18014399009481984",
+      "float64CorruptedSample": "18014399009481984",
+      "stateDigestInt": 3128824237
+    },
+    "speedupThroughputX": 10.11
+  },
+  "stride128Verification": {
+    "cacheLineStride": 128,
+    "sabBytes": 5041408,
+    "p50ReadUs": 2.8,
+    "p99FrameMs": 0.036,
+    "tearCount": 0,
+    "throughputPerSec": 130831
+  },
+  "twoSeedReplay": {
+    "seedA": 141001,
+    "seedB": 141002,
+    "seedADigestRun1": 615065788,
+    "seedADigestRun2": 615065788,
+    "seedBDigest": 3604643933,
+    "seedDrift": 0,
+    "passed": true
+  },
+  "lttbProof": {
+    "rawLength": 60000,
+    "targetBuckets": 512,
+    "outCount": 512,
+    "elapsedMs": 28.572,
+    "rawSpikes": 3,
+    "preservedSpikes": 3,
+    "rawPeak": 11.199999809265137,
+    "downPeak": 11.199999809265137,
+    "compressionRatioPct": 99.15,
+    "spikePreserved": true,
+    "passed": true
+  },
+  "lifecycleLeakTest": {
+    "cycles": 64,
+    "activeContexts": 0,
+    "peakActive": 16,
+    "maxContexts": 16,
+    "totalAllocated": 80,
+    "totalDisposed": 80,
+    "retainedBytes": 0,
+    "peakRetainedBytes": 4194304,
+    "leakedContexts": 0,
+    "capEnforced": true,
+    "passed": true
+  },
+  "liveEstopHalt": {
+    "haltedByEstop": true,
+    "publishedBeforeHalt": 4595,
+    "haltLatencyMs": 10.458,
+    "latchHttpStatus": 200,
+    "postLatchHttpStatus": 423,
+    "postLatchCode": "ESTOP_LATCHED_423",
+    "passed": true
+  },
+  "mutationAudit": {
+    "audit": "RCPT-1410-ADVERSARIAL-MUTATION-AUDIT",
+    "totalMutants": 3,
+    "killedMutants": 3,
+    "killRate": 1,
+    "passed": true,
+    "mutants": [
+      {
+        "id": "MUT-01-UNLOCKED-SINGLE-SLOT",
+        "mutation": "Direct single-slot write/read without alternating buffers or Atomics sequence fence",
+        "detector": "Frame canary + mirror invariant detector across two live OS threads",
+        "killed": true,
+        "evidence": {
+          "tearCount": 1374,
+          "wavesRun": 1,
+          "producerPublished": 120000
+        }
+      },
+      {
+        "id": "MUT-02-JSON-FLOAT64-TIMESTAMP",
+        "mutation": "Encode 64-bit nanosecond timestamp (2^53 + 1) as IEEE-754 JSON number instead of BigInt64Array",
+        "detector": "BigInt bit-exactness invariant check",
+        "killed": true,
+        "evidence": {
+          "expected": "9007199254740993",
+          "observedAfterJsonRoundTrip": "9007199254740992",
+          "bitLossDetected": true
+        }
+      },
+      {
+        "id": "MUT-03-STALE-EPOCH-STOP-REPLAY",
+        "mutation": "Replay stale epoch override (epoch 9 < 10) and mutate state after E-Stop latch",
+        "detector": "EpochStopAuthority monotonic fence & HTTP 423 fail-closed latch",
+        "killed": true,
+        "evidence": {
+          "staleHttpStatus": 423,
+          "staleCode": "FENCE_DENY",
+          "postLatchHttpStatus": 423,
+          "postLatchCode": "ESTOP_LATCHED_423"
+        }
+      }
+    ]
+  },
+  "aissV2": {
+    "agentDid": "did:veklom:aiss:v2:6413fba1aca9a7a9",
+    "vdrChain": {
+      "valid": true,
+      "count": 2,
+      "headVdrHash": "f2ac0964ba83ab0378a35c012423cf3f7c7cc744df9b211563b9801dd769be7b"
+    },
+    "article14Certification": {
+      "certId": "CERT-1798375972984-1",
+      "status": "CERTIFIED",
+      "tier": 3
+    },
+    "sampleHandover": {
+      "handoverId": "REL-1798375972985-1",
+      "fromRegion": "APAC",
+      "toRegion": "EMEA",
+      "shiftHours": 5
+    }
+  },
+  "transportBoundaries": {
+    "passed": true,
+    "webTransportAllowed": true,
+    "appsScriptPollingBlockedStatus": 423,
+    "cqcDiagnosticAllowed": true,
+    "cqcOverCeilingBlockedStatus": 423,
+    "nonFiniteBlockedStatus": 423
+  },
+  "pqcAgility": {
+    "passed": true,
+    "worstCaseSigBytes": 49856,
+    "initialProfile": "ML-DSA-65",
+    "rotatedProfile": "SLH-DSA-256s",
+    "phasesCompleted": [
+      "SEED_GENERATION",
+      "EPHEMERAL_INGESTION",
+      "GUEST_RCU_SWAP",
+      "WARM_POOL_REFRESH",
+      "EBR_RECLAMATION_DEFERRED"
+    ],
+    "ebrDeferredThenReclaimed": true,
+    "hostNativePqc": false,
+    "attestationAlg": "HMAC-SHA256"
+  },
+  "dualLease": {
+    "passed": true,
+    "watchShiftHours": 5,
+    "studioOptimalStatus": "OPTIMAL_DISCOVERY_WINDOW",
+    "studioCheckpointStatus": "CHECKPOINT_RECOMMENDED",
+    "studioCapStatus": "CONTEXT_RESET_REQUIRED",
+    "invalidInputFailClosed": true
+  },
+  "verificationGates": {
+    "passed": true,
+    "pccDecision": "ALLOW",
+    "shadowMirrorStagedValid": true,
+    "shadowMirrorInvalidBlocked": true
+  },
+  "receiptSha256": "f22d2f86199725d065e311eb14b7f6e440a255567713b8223a13e507df16390f",
+  "ledgerHeadHash": "37114f5913949984b883eade3cd17c54ae082dd032d7793d0abbda577fe8f448"
+}
