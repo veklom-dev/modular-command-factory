@@ -10,6 +10,7 @@ import { RcuPqcVTable, WORST_CASE_SIG_BYTES } from './pqcAgility.mjs';
 import { evaluateTransportBoundary } from './transportBoundaries.mjs';
 import { evaluateNativeStateGovernance } from './nativeStateGovernance.mjs';
 import { quoteX402FairUsage } from './x402FairUsage.mjs';
+import { iso06HopfieldProofread, iso07RetirementCheck } from './isoProofreading.mjs';
 
 /**
  * Unified JSON-RPC 2.0 MCP Server for Veklom Modular Command Factory v3.
@@ -75,6 +76,18 @@ export const MCP_TOOLS = Object.freeze([
     name: 'x402_fair_usage_quote',
     description: 'Compute fair-usage x402 quote ($0.00 Attack Immunity, 10k free/mo, $49 Auto-Cap, canonical veklom.base.eth wallet).',
     inputSchema: SCHEMAS.X402QuoteInput,
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+  },
+  {
+    name: 'iso06_hopfield_proofread',
+    description: 'ISO-06 orthogonal two-stage Hopfield kinetic proofreading gate (read-only).',
+    inputSchema: SCHEMAS.Iso06ProofreadInput,
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+  },
+  {
+    name: 'iso07_retirement_check',
+    description: 'ISO-07 RetirementMonitor check (>5% FP or >30d review expiry auto-retire, read-only).',
+    inputSchema: SCHEMAS.Iso07RetirementInput,
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
   {
@@ -201,6 +214,10 @@ export function createMcpHandler({
         });
       } else if (name === 'x402_fair_usage_quote') {
         result = quoteX402FairUsage(args);
+      } else if (name === 'iso06_hopfield_proofread') {
+        result = iso06HopfieldProofread(args);
+      } else if (name === 'iso07_retirement_check') {
+        result = iso07RetirementCheck(args);
       } else if (name === 'workforce_studio_lease_evaluate') {
         if (epochGate.isLatched()) {
           result = {

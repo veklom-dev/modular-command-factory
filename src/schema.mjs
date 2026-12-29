@@ -230,6 +230,27 @@ export const SCHEMAS = Object.freeze({
       allowMainnet: { type: 'boolean' },
     },
   },
+  Iso06ProofreadInput: {
+    type: 'object',
+    additionalProperties: false,
+    required: ['stage1Passed', 'stage2Passed'],
+    properties: {
+      stage1Passed: { type: 'boolean' },
+      stage2Passed: { type: 'boolean' },
+      orthogonal: { type: 'boolean' },
+    },
+  },
+  Iso07RetirementInput: {
+    type: 'object',
+    additionalProperties: false,
+    required: ['ruleId', 'falsePositives', 'totalChecks', 'reviewAgeDays'],
+    properties: {
+      ruleId: { type: 'string', minLength: 1, maxLength: 64 },
+      falsePositives: { type: 'number', minimum: 0 },
+      totalChecks: { type: 'number', minimum: 0 },
+      reviewAgeDays: { type: 'number', minimum: 0 },
+    },
+  },
   EstopMcpInput: {
     type: 'object',
     additionalProperties: false,
