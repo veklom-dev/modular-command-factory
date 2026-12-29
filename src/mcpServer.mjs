@@ -8,6 +8,7 @@ import { EpochStopAuthority } from './epochStopGate.mjs';
 import { COMMAND_FACTORY_PORTS, VEKLOM_MASTER_PORT_REGISTRY, auditRegistryZeroOverlap } from './portRegistry.mjs';
 import { RcuPqcVTable, WORST_CASE_SIG_BYTES } from './pqcAgility.mjs';
 import { evaluateTransportBoundary } from './transportBoundaries.mjs';
+import { evaluateNativeStateGovernance } from './nativeStateGovernance.mjs';
 
 /**
  * Unified JSON-RPC 2.0 MCP Server for Veklom Modular Command Factory v3.
@@ -61,6 +62,12 @@ export const MCP_TOOLS = Object.freeze([
     name: 'transport_boundary_evaluate',
     description: 'Evaluate Sieve-hardened transport boundary rules (WebTransport / Google Apps Script / CQC <= 1 bps).',
     inputSchema: SCHEMAS.TransportEvaluateRequest,
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+  },
+  {
+    name: 'rcpt1425_verify_binding',
+    description: 'Verify RCPT-1425 content-addressed native-state binding and 4 adversarial UI/state substitution guards (read-only).',
+    inputSchema: SCHEMAS.NativeStateVerifyInput,
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
   {
@@ -180,6 +187,10 @@ export function createMcpHandler({
         result = evaluateTransportBoundary({
           ...args,
           estopLatched: args.estopLatched === true || epochGate.isLatched(),
+        });
+      } else if (name === 'rcpt1425_verify_binding') {
+        result = evaluateNativeStateGovernance(args, {
+          estopLatched: epochGate.isLatched(),
         });
       } else if (name === 'workforce_studio_lease_evaluate') {
         if (epochGate.isLatched()) {
