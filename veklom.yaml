@@ -1,10 +1,3 @@
-# ============================================================
-# VEKLOM CORPORATE REPOSITORY MANIFEST
-# Standard: VGS-004 Corporate Release Gate v1.0
-# Descriptive metadata only; approved_for_publication stays false
-# until formal legal, security, and corporate sign-off.
-# ============================================================
-
 schema:
   id: VGS-004
   version: 1.0.0
@@ -34,12 +27,13 @@ product:
   slug: modular-command-factory
   division: Spatial Command & Runtime Governance
   category: Governed Execution & Telemetry Runtime
-  summary: Dual-layer spatial command shell and zero-copy Seqlock runtime with fail-closed HTTP 423 governance and tamper-evident
-    receipts.
-  description: 'Modular Command Factory separates a calm, zero-tab human spatial stage from a deterministic machine-to-machine
-    execution engine backed by a two-thread Seqlock SharedArrayBuffer runtime, epoch-fenced HTTP 423 emergency stops, RFC
-    8785 (JCS) + AES-256-GCM hash-chained ledger verification, SCITT/Vaara/Sello receipt primitives, and constrained-edge
-    PQC routing policy.
+  summary: Dual-layer spatial command shell and zero-copy Seqlock runtime with fail-closed
+    HTTP 423 governance and tamper-evident receipts.
+  description: 'Modular Command Factory separates a calm, zero-tab human spatial stage
+    from a deterministic machine-to-machine execution engine backed by a two-thread
+    Seqlock SharedArrayBuffer runtime, epoch-fenced HTTP 423 emergency stops, RFC
+    8785 (JCS) + AES-256-GCM hash-chained ledger verification, SCITT/Vaara/Sello receipt
+    primitives, and constrained-edge PQC routing policy.
 
     '
   version: 0.3.0-rcpt1410
@@ -56,7 +50,8 @@ product:
   - Governed MCP/SDK/CLI orchestration alongside Agent In A Box
   excluded_use_cases:
   - Unverified safety-critical hardware control without external audit
-  - Claiming native ML-DSA-65 or hardware TEE attestation on hosts lacking OpenSSL/TEE support
+  - Claiming native ML-DSA-65 or hardware TEE attestation on hosts lacking OpenSSL/TEE
+    support
 repository:
   id: VKLM-REPO-106
   name: modular-command-factory
@@ -77,7 +72,8 @@ capabilities:
   entries:
   - id: VKLM-CAP-001
     name: Two-Thread Seqlock SharedArrayBuffer Runtime
-    description: 64B/128B cache-line-isolated Seqlock double-buffer with BigInt64Array nanosecond timestamps and LTTB downsampling.
+    description: 64B/128B cache-line-isolated Seqlock double-buffer with BigInt64Array
+      nanosecond timestamps and LTTB downsampling.
     status: VERIFIED
     evidence_ids:
     - VKLM-EVD-001
@@ -85,12 +81,13 @@ capabilities:
     - 0.3.0-rcpt1410
     supported_environments:
     - Node.js 22 LTS (win32 x64)
-    falsification_condition: Observed tearing rate > 0% or P99 frame latency >= 2.0 ms in burst test.
+    falsification_condition: Observed tearing rate > 0% or P99 frame latency >= 2.0
+      ms in burst test.
     last_verified: '2026-12-27'
   - id: VKLM-CAP-002
     name: Epoch-Fenced HTTP 423 E-Stop & RFC 8785 Ledger
-    description: Monotonic epoch gate returning HTTP 423 on stale/replayed stops, sealed into an AES-256-GCM + SHA-256 hash-chained
-      ledger.
+    description: Monotonic epoch gate returning HTTP 423 on stale/replayed stops,
+      sealed into an AES-256-GCM + SHA-256 hash-chained ledger.
     status: VERIFIED
     evidence_ids:
     - VKLM-EVD-002
@@ -98,12 +95,13 @@ capabilities:
     - 0.3.0-rcpt1410
     supported_environments:
     - Node.js 22 LTS (win32 x64)
-    falsification_condition: Any stale epoch accepted or tampered ledger block passes verify.
+    falsification_condition: Any stale epoch accepted or tampered ledger block passes
+      verify.
     last_verified: '2026-12-27'
   - id: VKLM-CAP-003
     name: SCITT / Vaara / Sello / 2cVM Manifest Software Layer
-    description: Zero-dependency software implementation of RFC 9942 Merkle inclusion proofs, Vaara backLink pairs, Sello
-      Ed25519 receipts, and 2cVM manifest binding.
+    description: Zero-dependency software implementation of RFC 9942 Merkle inclusion
+      proofs, Vaara backLink pairs, Sello Ed25519 receipts, and 2cVM manifest binding.
     status: IMPLEMENTED
     evidence_ids:
     - VKLM-EVD-003
@@ -111,7 +109,8 @@ capabilities:
     - 0.3.0-rcpt1410
     supported_environments:
     - Node.js 22 LTS (win32 x64)
-    falsification_condition: Any flipped proof side, completeness gap, or cross-key forgery accepted.
+    falsification_condition: Any flipped proof side, completeness gap, or cross-key
+      forgery accepted.
     last_verified: '2026-12-23'
   - id: VKLM-CAP-004
     name: Native ML-DSA-65 / AMD SEV-SNP / Firecracker / RP2040 Hardware
@@ -125,16 +124,20 @@ capabilities:
 limitations:
   entries:
   - id: VKLM-LIM-001
-    description: Host OpenSSL 3.5.9 supports Ed25519/X25519 only; ML-DSA-65 and ML-KEM-768 are unavailable locally.
-    impact: Production lattice signing requires linking native liboqs, @noble/post-quantum, or Rust fips204.
-    mitigation: doctor command reports capability flags honestly without fabricating PQC claims.
+    description: Host OpenSSL 3.5.9 supports Ed25519/X25519 only; ML-DSA-65 and ML-KEM-768
+      are unavailable locally.
+    impact: Production lattice signing requires linking native liboqs, @noble/post-quantum,
+      or Rust fips204.
+    mitigation: doctor command reports capability flags honestly without fabricating
+      PQC claims.
     status: OPEN
     last_reviewed: '2026-12-27'
   - id: VKLM-LIM-002
-    description: AMD SEV-SNP, Firecracker microVM, Wasmtime TEE, and physical RP2040 benchmarks are unavailable on Windows
-      x64.
+    description: AMD SEV-SNP, Firecracker microVM, Wasmtime TEE, and physical RP2040
+      benchmarks are unavailable on Windows x64.
     impact: 2cVM and RP2040 modules operate as software validators/policies only.
-    mitigation: Flags honestly report amdSevSnp=false, firecracker=false, wasmtime=false, measuredOnHost=false.
+    mitigation: Flags honestly report amdSevSnp=false, firecracker=false, wasmtime=false,
+      measuredOnHost=false.
     status: OPEN
     last_reviewed: '2026-12-27'
 verification:
@@ -150,21 +153,25 @@ verification:
     status: DEVELOPER_REPORTED
     evidence_type: BENCHMARK_AND_TEST_REPORT
     artifact_url: data/rcpt-1410-verified.json
-    artifact_sha256: f22d2f86199725d065e311eb14b7f6e440a255567713b8223a13e507df16390f
-    source_commit: null
+    artifact_sha256: d34bd1ebf1fab095b9769efb6c942c3e40f75f21fae4deb99e359ca1fbfe37f7
+    source_commit: b83df000280ac3b1daebab49bc304698790ecda2
     environment_reference: win32 x64, Node v22.23.5
     test_date: '2026-12-27'
     independent_verification: false
+    line_ending_mode: lf
+    payload_receipt_sha256: f22d2f86199725d065e311eb14b7f6e440a255567713b8223a13e507df16390f
   - id: VKLM-EVD-002
     claim_id: VKLM-CAP-002
     status: DEVELOPER_REPORTED
     evidence_type: HASH_CHAIN_LEDGER
-    artifact_url: data/gnom-ledger.jsonl
-    artifact_sha256: 37114f5913949984b883eade3cd17c54ae082dd032d7793d0abbda577fe8f448
-    source_commit: null
+    artifact_url: data/gnom-ledger-rcpt1410-snapshot.jsonl
+    artifact_sha256: 6d0f91a7910ad2137176b2282f558a7d801acb71dc3e5f499a8d57c3acfd73cf
+    source_commit: b83df000280ac3b1daebab49bc304698790ecda2
     environment_reference: win32 x64, Node v22.23.5
     test_date: '2026-12-27'
     independent_verification: false
+    line_ending_mode: lf
+    ledger_head_hash: 37114f5913949984b883eade3cd17c54ae082dd032d7793d0abbda577fe8f448
   - id: VKLM-EVD-003
     claim_id: VKLM-CAP-003
     status: DEVELOPER_REPORTED
@@ -273,9 +280,10 @@ governance:
   - CONTRIBUTING.md
   - .github/CODEOWNERS
 legal:
-  incorporation_disclaimer: 'Federal incorporation under the Canada Business Corporations Act does not constitute Government
-    of Canada endorsement, regulatory certification, patent protection, trademark registration, automatic intellectual property
-    assignment, or a guarantee of technical or commercial performance.
+  incorporation_disclaimer: 'Federal incorporation under the Canada Business Corporations
+    Act does not constitute Government of Canada endorsement, regulatory certification,
+    patent protection, trademark registration, automatic intellectual property assignment,
+    or a guarantee of technical or commercial performance.
 
     '
   government_endorsement_claimed: false
@@ -284,7 +292,8 @@ legal:
   copyright:
     year: 2026
     verified_rights_holder: Veklom Inc.
-    notice: Copyright © 2026 Veklom Inc. All rights reserved except as expressly permitted by applicable licenses.
+    notice: "Copyright \xA9 2026 Veklom Inc. All rights reserved except as expressly\
+      \ permitted by applicable licenses."
   applicable_license: LICENSE
   disclaimer_review_status: PENDING_COUNSEL_REVIEW
 manifest:
@@ -301,8 +310,8 @@ manifest:
     security_review_passed: false
 discovery:
   canonical_name: Modular Command Factory by Veklom
-  canonical_description: Dual-layer spatial command shell and zero-copy Seqlock runtime with fail-closed HTTP 423 governance
-    and tamper-evident receipts.
+  canonical_description: Dual-layer spatial command shell and zero-copy Seqlock runtime
+    with fail-closed HTTP 423 governance and tamper-evident receipts.
   ai_discovery:
     public_metadata_available: true
     automated_retrieval_permitted: true
