@@ -67,9 +67,10 @@ html, body {
   margin: 0;
   padding: 0;
   width: 100%;
-  height: 100%;
-  overflow: hidden;
-  background-color: var(--bg-base);
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background-color: #0b1219;
   color: var(--text);
   font-family: var(--font-ui);
   font-size: 13px;

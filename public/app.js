@@ -2053,25 +2053,40 @@ function layoutDefaultCapsules() {
 }
 
 // 11. Boot Stage
+function isLocalRuntimeOrigin() {
+  const h = window.location.hostname;
+  return h === 'localhost' || h === '127.0.0.1' || h === '::1';
+}
+
 function boot() {
   initActivityCues();
   initBrowserSab();
   applyLocale('en-CA');
-  connectWebSocketStream();
-  connectSseMirror();
   initInkOverlay();
   wireUi();
 
   layoutDefaultCapsules();
   updateBusWires();
 
-  // Initial backend truth probes (present !== verified)
-  refreshReadyCue();
-  refreshDiscoveryCue();
-  refreshAuthorityCue();
+  if (isLocalRuntimeOrigin()) {
+    connectWebSocketStream();
+    connectSseMirror();
+    // Initial backend truth probes (present !== verified)
+    refreshReadyCue();
+    refreshDiscoveryCue();
+    refreshAuthorityCue();
+    setInterval(updateTransportCueAndSyncBadge, 500);
+  } else {
+    state.readyStatus = 'present';
+    state.discoveryStatus = 'present';
+    state.authorityStatus = 'present';
+    state.cues.discovery?.setState({ condition: 'present', liveness: 'healthy', detail: 'Static Edge Mode' });
+    state.cues.authority?.setState({ condition: 'present', liveness: 'healthy', detail: 'Static Edge Mode' });
+    state.cues.transport?.setState({ condition: 'present', liveness: 'healthy', detail: 'Cloud Edge' });
+    updateSystemCue();
+  }
   switchLocale('en-CA', { silent: true });
 
-  setInterval(updateTransportCueAndSyncBadge, 500);
   window.addEventListener('resize', updateBusWires);
 
   function frameLoop(perfNow) {

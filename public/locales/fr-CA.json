@@ -1,0 +1,251 @@
+{
+  "meta": {
+    "locale": "fr-CA",
+    "language": "Français canadien (Québécois)"
+  },
+  "cli": {
+    "title": "Suite de preuve SPSC sans copie Veklom RCPT-1410",
+    "usage": "Usage : rcpt-1410 <prove|bench|mutate|estop|verify|doctor|serve|mcp|relay|ports|smoke|transport|pqc|lease> [--json] [--dry-run] [--locale en-CA|fr-CA|es] [--rate <n>] [--updates <n>] [--ledger <chemin>] [--out <chemin>]",
+    "unknownCommand": "Commande inconnue : {command}",
+    "dryRunNotice": "[SIMULATION] Aperçu seulement — aucun reçu ni journal d'audit ne sera écrit.",
+    "doctorTitle": "Vérification de l'environnement d'exécution et du matériel hôte",
+    "benchTitle": "Expérience de réfutation RCPT-1410 (JSON classique vs mémoire partagée à double tampon)",
+    "mutateTitle": "Audit de mutations adverses RCPT-1410 (seuil 3/3 neutralisées)",
+    "estopTitle": "Verrou d'arrêt d'urgence faisant autorité (clôture d'époque)",
+    "estopLatched": "Arrêt d'urgence verrouillé à l'époque {epoch}; toute mutation ultérieure retourne HTTP 423 Verrouillé.",
+    "estopDenied": "Commande refusée par la clôture d'époque monotone (HTTP {status}) : {code}",
+    "proveTitle": "Preuve déterministe à deux germes RCPT-1410 et scellage du reçu",
+    "proveDryRunSummary": "Plan de simulation validé : 2 germes ({seedA}, {seedB}), {updates} mises à jour/exécution, vérification du cycle de vie sur 64 cycles, audit 3/3 mutations, expérience de réfutation et scellage du journal d'audit GnomLedger -> {outPath}",
+    "verifyTitle": "Vérification cryptographique du journal d'audit GnomLedger et du reçu RCPT-1410",
+    "verifyOk": "Empreinte du reçu et chaîne SHA-256 + AES-256-GCM du journal d'audit vérifiées ({blocks} blocs).",
+    "verifyFailed": "Échec de la vérification : {reason}",
+    "portsTitle": "Audit du registre des ports verrouillés sans chevauchement VEKLOM",
+    "portsOk": "Aucun chevauchement sur {divisions} divisions ({ports} ports verrouillés).",
+    "smokeTitle": "Essai de fumée en direct de la fabrique de commande v3 (:{port})",
+    "smokeOk": "Les {checks} vérifications sur :{port} ont réussi (COOP/COEP + WebSocket + découverte IA/SEO + Seqlock + HTTP 423 + PQC/Bail/Transport).",
+    "relayTitle": "Relais de quart Suivez-le-soleil (4–6 h)",
+    "transportTitle": "Évaluation de frontière de transport durcie au tamis",
+    "pqcTitle": "Agilité post-quantique RCU + EBR",
+    "leaseTitle": "Fenêtre de découverte en mode Studio à double bail (pic 120 min / plafond 180 min)",
+    "portCollision": "Conflit de port bloqué : {reason}",
+    "missingReceipt": "Reçu introuvable à {path}. Exécutez d'abord « rcpt-1410 prove ».",
+    "errorPrefix": "Erreur",
+    "writtenTo": "Reçu scellé enregistré dans {path}",
+    "ledgerWrittenTo": "Journal d'audit mis à jour dans {path}"
+  },
+  "labels": {
+    "verdict": "Verdict",
+    "decision": "Décision",
+    "sabBytes": "Empreinte mémoire partagée",
+    "cacheLine": "Alignement ligne de cache",
+    "channels": "Canaux continus",
+    "ringCapacity": "Capacité du tampon circulaire",
+    "legacyP99": "Latence P99 JSON classique",
+    "sabP99": "Latence P99 mémoire partagée",
+    "sabP50Read": "Lecture p50 mémoire partagée",
+    "legacyHeapDelta": "Variation tas V8 classique",
+    "sabHeapDelta": "Variation régime permanent SAB",
+    "tearingRate": "Taux de déchirement visuel",
+    "timestampLoss": "Troncature horodatage (>2^53-1)",
+    "mutationKillRate": "Taux de neutralisation (mutations)",
+    "seedDrift": "Dérive entre deux germes",
+    "lifecycleLeak": "Fuite contexte/mémoire",
+    "estopHalt": "Arrêt d'urgence du fil d'exécution actif",
+    "lttbCompression": "Compression LTTB",
+    "receiptDigest": "Empreinte SHA-256 du reçu",
+    "yes": "OUI",
+    "no": "NON",
+    "pass": "RÉUSSI",
+    "fail": "ÉCHEC",
+    "killed": "NEUTRALISÉE",
+    "survived": "SURVÉCUE"
+  },
+  "tokens": {
+    "execVerified": "EXECUTION.VERIFIED",
+    "execActive": "EXECUTION.ACTIVE",
+    "execDegraded": "EXECUTION.DEGRADED",
+    "execFailed": "EXECUTION.FAILED",
+    "transportVerified": "TRANSPORT.VERIFIED",
+    "transportDegraded": "TRANSPORT.DEGRADED",
+    "authorityVerified": "AUTHORITY.VERIFIED",
+    "authorityDegraded": "AUTHORITY.DEGRADED",
+    "authorityFailed": "AUTHORITY.FAILED",
+    "discoveryVerified": "DISCOVERY.VERIFIED",
+    "discoveryPresent": "DISCOVERY.PRESENT"
+  },
+  "ui": {
+    "brand": "VEKLOM v3",
+    "pageTitle": "Fabrique de commande modulaire Veklom v3 — Exécution Seqlock",
+    "unavailable": "NON DISPONIBLE",
+    "topbar": {
+      "onboardBtn": "Lancement 28s",
+      "relayBtn": "Relais (4–6h)",
+      "resetBtn": "Réinitialiser",
+      "estopBtn": "ARRÊT · 423",
+      "gridLabel": "Préréglage de grille de dessin",
+      "layerLabel": "Couche d'inspection (oignon)",
+      "localeLabel": "Langue",
+      "coiChecking": "COI : vérification",
+      "coiActive": "COI : ACTIF · SAB EN DIRECT",
+      "coiFallback": "COI : REPLI LOCAL",
+      "sabPrefix": "SAB : Seqlock",
+      "grids": {
+        "midnight-slate": "Ardoise minuit",
+        "drafting-green": "Vert technique",
+        "clean-obsidian": "Obsidienne épurée",
+        "blueprint-steel": "Acier bleu"
+      },
+      "layers": {
+        "layer0": "Couche 0 · Opérateur",
+        "layer1": "Couche 1 · Bâtisseur",
+        "layer2": "Couche 2 · Systèmes"
+      }
+    },
+    "dock": {
+      "moveWire": "Déplacer / Câbler",
+      "inkDraw": "Crayon encre",
+      "clearInk": "Effacer encre",
+      "perturb": "Dérive vent",
+      "exportJson": "Exporter JSON",
+      "inspector": "Inspecteur",
+      "swatches": {
+        "oceanBlue": "Bleu océan",
+        "warmGold": "Or chaud",
+        "mintGreen": "Vert menthe",
+        "brightPink": "Rose vif",
+        "chalkWhite": "Blanc craie"
+      }
+    },
+    "capsules": {
+      "capPerimeter": "Périmètre souverain · IEEE 2874",
+      "capSeqlock": "Verrou séquentiel SAB et LTTB",
+      "capManifold": "Surface 3D fréquence et contention",
+      "capStability": "Stabilité 5 axes et provenance Art. 14",
+      "flipAB": "A / B",
+      "flipBA": "B / A",
+      "clone": "Cloner",
+      "min": "Réd.",
+      "restore": "Agrand.",
+      "close": "Fermer",
+      "unmount": "Démonter",
+      "wirePortTitle": "Glisser ou appuyer sur Entrée pour câbler le bus magnétique",
+      "slotRead": "LECT.",
+      "slotIdle": "VEILLE",
+      "slotSeqLabel": "FENTE / S",
+      "tearsLabel": "DÉCHIR.",
+      "stateLabel": "ÉTAT",
+      "safe": "SÛR",
+      "drift": "DÉRIVE",
+      "revert": "REPLI",
+      "lock423": "VERROU 423",
+      "art14DistTitle": "DIST. ART. 14(4)(b)",
+      "low": "Faible",
+      "med": "Moyen",
+      "high": "Élevé"
+    },
+    "cues": {
+      "discovery": "Découverte",
+      "authority": "Autorité",
+      "execution": "Exécution",
+      "transport": "Transport",
+      "system": "Système",
+      "conditions": {
+        "unknown": "Inconnu",
+        "active": "Actif",
+        "present": "Présent (non vérifié)",
+        "verified": "Vérifié",
+        "degraded": "Dégradé",
+        "failed": "Échoué"
+      },
+      "liveness": {
+        "healthy": "Sain",
+        "waiting": "En attente",
+        "stalled": "Figé",
+        "disconnected": "Débranché"
+      }
+    },
+    "layers": {
+      "layer0Desc": "Vue opérateur : état clair en français, témoins de sécurité en direct et arrêt d'urgence en un clic.",
+      "layer1Desc": "Vue bâtisseur : câblage des capsules, frontières de transport, agilité PQC et bail du mode Studio.",
+      "layer2Desc": "Vue systèmes : décalages mémoire SAB, barrières ISA, commandes CLI/SDK/MCP et validation miroir JSON."
+    },
+    "modals": {
+      "onboard": {
+        "title": "Lancement 28 secondes · Rôle, Aspect, En direct",
+        "subtitle": "Le mode Studio et le mode Veille partagent les mêmes gabarits validés.",
+        "stepRole": "1. Profil de rôle",
+        "stepPack": "2. Trousse sectorielle",
+        "stepGrid": "3. Grille visuelle",
+        "accuracyLabel": "Précision Studio (%)",
+        "latencyLabel": "Latence de dérogation (ms)",
+        "launchBtn": "Passer en mode Veille en direct",
+        "closeBtn": "Fermer",
+        "tiers": {
+          "t1": "Niveau 1 — Opérateur de triage",
+          "t2": "Niveau 2 — Spécialiste intersystèmes",
+          "t3": "Niveau 3 — Approbation critique"
+        },
+        "packs": {
+          "sre": "Veille de nuit SRE (OTel)",
+          "payment": "Rails de paiement (ISO 20022 / FIX)",
+          "ai": "Flotte infonuagique IA (WebTransport)"
+        }
+      },
+      "relay": {
+        "title": "Relais Suivez-le-soleil (4–6 h) et journal d'audit Article 14",
+        "subtitle": "Passation automatisée APAC -> EMEA -> AMER scellée dans le journal d'audit GnomLedger (RFC 8785 + AES-256-GCM AAD).",
+        "fromRegion": "Région source",
+        "shiftHours": "Durée du quart (4–6 h)",
+        "operatorId": "Identifiant opérateur",
+        "pendingExceptions": "Exceptions en attente",
+        "m2mAbsorbed": "Opérations M2M absorbées",
+        "verifyLedgerBtn": "Vérifier le journal d'audit",
+        "submitBtn": "Sceller le résumé de relais",
+        "closeBtn": "Fermer",
+        "ready": "Prêt.",
+        "studioLeaseTitle": "Bail de découverte Studio (pic 120 min / plafond 180 min)",
+        "elapsedMinLabel": "Minutes écoulées",
+        "evalLeaseBtn": "Évaluer le bail Studio"
+      },
+      "inspector": {
+        "title": "Inspecteur en oignon · Diagnostics systèmes et bâtisseur",
+        "closeBtn": "Fermer",
+        "pqcSwapBtn": "Permuter fente PQC (RCU+EBR)",
+        "transportEvalBtn": "Sonder frontières CQC et GAS",
+        "blueprintValidateBtn": "Valider le plan (Miroir fantôme)"
+      }
+    },
+    "contextMenu": {
+      "toggleDraw": "Basculer le mode crayon encre",
+      "clonePerimeter": "Cloner la capsule périmètre",
+      "flipAll": "Basculer toutes les vues A / B",
+      "perturb": "Injecter une dérive de vent",
+      "openOnboard": "Ouvrir le lancement 28 s",
+      "openRelay": "Ouvrir le relais Suivez-le-soleil",
+      "exportJson": "Télécharger le plan spatial JSON"
+    },
+    "toasts": {
+      "estopLatched": "Arrêt d'urgence verrouillé (HTTP 423). Producteur arrêté.",
+      "resetAccepted": "Réinitialisation niveau 3 acceptée. Producteur repris.",
+      "cloned": "Capsule clonée sur la mémoire partagée.",
+      "exported": "Plan spatial v3 exporté en JSON.",
+      "perturbed": "Perturbation de dérive injectée dans le verrou séquentiel en direct.",
+      "capExceeded": "Plafond de 16 capsules WebGL/Canvas atteint.",
+      "blueprintValid": "Plan validé par la passerelle Miroir fantôme.",
+      "blueprintInvalid": "Plan rejeté par la passerelle Miroir fantôme.",
+      "pqcSwapped": "Fente PQC RCU permutée sans interruption.",
+      "leaseOptimal": "Bail Studio dans la fenêtre optimale de découverte.",
+      "leaseCheckpoint": "Bail Studio au-delà de 120 min — point de contrôle recommandé.",
+      "leaseCapped": "Plafond de 180 min atteint — réinitialisation du contexte requise.",
+      "unmounted": "Capsule démontée proprement.",
+      "localeLoaded": "Langue réglée sur le français canadien (fr-CA)."
+    },
+    "errors": {
+      "httpError": "Échec de la requête (HTTP {status}) : {message}",
+      "networkError": "Erreur de communication réseau : {message}",
+      "estopBlocked": "Bloqué par un verrou d'arrêt d'urgence actif (HTTP 423).",
+      "validationFailed": "Échec de validation : {reason}",
+      "unavailable": "Capteur de télémétrie ou données VDR non disponibles."
+    }
+  }
+}
