@@ -1,3 +1,5 @@
+> **Status Notice:** Any smart-contract, on-chain, or Base Sepolia testnet references in this portfolio are **TESTNET-ONLY & UNAUDITED** and must not be used for production mainnet funds prior to an independent third-party security audit.
+
 <div align="center">
 
 <img src="./assets/veklom-logo.svg" alt="VEKLOM" width="88">
@@ -34,7 +36,7 @@
 | Development Status | `IMPLEMENTED` |
 | Verification Status | `VERIFIED_LOCAL` (43/43 tests, 19/19 smoke, 3/3 mutations killed) |
 | Ownership Status | `PENDING_VERIFICATION` |
-| License | Proprietary / Evaluation (pending counsel review) |
+| License | See [`LICENSE`](./LICENSE) (All Rights Reserved — Evaluation & Discovery Only) |
 | Maintainer | Veklom Inc. (`veklom-dev`) |
 | Last Reviewed | `2026-12-28` |
 
@@ -143,7 +145,7 @@ node bin/rcpt-1410.mjs serve --port 4140
 
 # 10. Security & Privacy
 
-- Do not publicly disclose exploitable vulnerabilities before coordinated private disclosure via [https://veklom.com](https://veklom.com).
+- Do not publicly disclose exploitable vulnerabilities before coordinated private disclosure via [`SECURITY.md`](./SECURITY.md) (`security@veklom.com`).
 - References to PIPEDA or Québec Law 25 are design considerations, not proof of regulatory certification.
 
 ---
