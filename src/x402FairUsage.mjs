@@ -7,18 +7,23 @@ export const X402_PRICING_SCHEDULE = Object.freeze({
   payTo: VEKLOM_CANONICAL_PAY_TO,
   ens: 'veklom.base.eth',
   freeMonthlyActions: 10_000,
-  deterministicActionMicroUsdc: 100,
-  hybridRoiActionMicroUsdc: 500,
-  monthlyAutoCapMicroUsdc: 49_000_000,
+  deterministicActionMicroUsdc: 100, // $0.0001
+  hybridRoiActionMicroUsdc: 500,     // $0.0005
+  monthlyAutoCapMicroUsdc: 49_000_000, // $49.00 combined ceiling
   attackImmunityGuarantee: true,
   billShockProtection: true,
 });
 
+const isNonNegFinite = (v) => typeof v === 'number' && Number.isFinite(v) && v >= 0;
+
 export function quoteX402FairUsage(input = {}) {
+  const usedActions = input.usedMonthlyActions ?? 0;
+  const spentMicroUsdc = input.spentMonthlyMicroUsdc ?? 0;
+  if (!isNonNegFinite(usedActions) || !isNonNegFinite(spentMicroUsdc)) {
+    return { allowed: false, httpStatus: 400, code: 'INVALID_METER_INPUT', chargeMicroUsdc: 0, chargeUsd: '0.0000' };
+  }
   const decision = String(input.decision || 'ALLOW').toUpperCase();
   const tier = String(input.tier || 'deterministic').toLowerCase();
-  const usedActions = Math.max(0, Number(input.usedMonthlyActions || 0));
-  const spentMicroUsdc = Math.max(0, Number(input.spentMonthlyMicroUsdc || 0));
   const networkMode = String(input.networkMode || 'TESTNET').toUpperCase();
 
   if (networkMode === 'LIVE_MAINNET' && input.allowMainnet !== true) {
@@ -28,43 +33,13 @@ export function quoteX402FairUsage(input = {}) {
   const asset = networkMode === 'LIVE_MAINNET' ? BASE_MAINNET_USDC : BASE_SEPOLIA_USDC;
 
   if (decision !== 'ALLOW') {
-    return {
-      schema: X402_PRICING_SCHEDULE.schema,
-      allowed: true,
-      httpStatus: 200,
-      code: 'ATTACK_IMMUNITY_FREE',
-      chargeMicroUsdc: 0,
-      chargeUsd: '0.0000',
-      network,
-      asset,
-      payTo: VEKLOM_CANONICAL_PAY_TO,
-    };
+    return { schema: X402_PRICING_SCHEDULE.schema, allowed: true, httpStatus: 200, code: 'ATTACK_IMMUNITY_FREE', chargeMicroUsdc: 0, chargeUsd: '0.0000', network, asset, payTo: VEKLOM_CANONICAL_PAY_TO };
   }
   if (usedActions < X402_PRICING_SCHEDULE.freeMonthlyActions) {
-    return {
-      schema: X402_PRICING_SCHEDULE.schema,
-      allowed: true,
-      httpStatus: 200,
-      code: 'FREE_TIER_ALLOWANCE',
-      chargeMicroUsdc: 0,
-      chargeUsd: '0.0000',
-      network,
-      asset,
-      payTo: VEKLOM_CANONICAL_PAY_TO,
-    };
+    return { schema: X402_PRICING_SCHEDULE.schema, allowed: true, httpStatus: 200, code: 'FREE_TIER_ALLOWANCE', chargeMicroUsdc: 0, chargeUsd: '0.0000', network, asset, payTo: VEKLOM_CANONICAL_PAY_TO };
   }
   if (spentMicroUsdc >= X402_PRICING_SCHEDULE.monthlyAutoCapMicroUsdc) {
-    return {
-      schema: X402_PRICING_SCHEDULE.schema,
-      allowed: true,
-      httpStatus: 200,
-      code: 'AUTO_CAP_REACHED_FREE',
-      chargeMicroUsdc: 0,
-      chargeUsd: '0.0000',
-      network,
-      asset,
-      payTo: VEKLOM_CANONICAL_PAY_TO,
-    };
+    return { schema: X402_PRICING_SCHEDULE.schema, allowed: true, httpStatus: 200, code: 'AUTO_CAP_REACHED_FREE', chargeMicroUsdc: 0, chargeUsd: '0.0000', network, asset, payTo: VEKLOM_CANONICAL_PAY_TO };
   }
   const unit = tier === 'hybrid_roi' ? 500 : 100;
   const charge = Math.min(unit, X402_PRICING_SCHEDULE.monthlyAutoCapMicroUsdc - spentMicroUsdc);
@@ -75,12 +50,6 @@ export function quoteX402FairUsage(input = {}) {
     code: 'PAYMENT_REQUIRED',
     chargeMicroUsdc: charge,
     chargeUsd: (charge / 1_000_000).toFixed(4),
-    paymentRequirements: {
-      scheme: 'exact',
-      network,
-      asset,
-      payTo: VEKLOM_CANONICAL_PAY_TO,
-      maxAmountRequired: String(charge),
-    },
+    paymentRequirements: { scheme: 'exact', network, asset, payTo: VEKLOM_CANONICAL_PAY_TO, maxAmountRequired: String(charge) },
   };
 }
