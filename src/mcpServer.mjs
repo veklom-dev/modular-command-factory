@@ -9,6 +9,7 @@ import { COMMAND_FACTORY_PORTS, VEKLOM_MASTER_PORT_REGISTRY, auditRegistryZeroOv
 import { RcuPqcVTable, WORST_CASE_SIG_BYTES } from './pqcAgility.mjs';
 import { evaluateTransportBoundary } from './transportBoundaries.mjs';
 import { evaluateNativeStateGovernance } from './nativeStateGovernance.mjs';
+import { quoteX402FairUsage } from './x402FairUsage.mjs';
 
 /**
  * Unified JSON-RPC 2.0 MCP Server for Veklom Modular Command Factory v3.
@@ -68,6 +69,12 @@ export const MCP_TOOLS = Object.freeze([
     name: 'rcpt1425_verify_binding',
     description: 'Verify RCPT-1425 content-addressed native-state binding and 4 adversarial UI/state substitution guards (read-only).',
     inputSchema: SCHEMAS.NativeStateVerifyInput,
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+  },
+  {
+    name: 'x402_fair_usage_quote',
+    description: 'Compute fair-usage x402 quote ($0.00 Attack Immunity, 10k free/mo, $49 Auto-Cap, canonical veklom.base.eth wallet).',
+    inputSchema: SCHEMAS.X402QuoteInput,
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
   {
@@ -192,6 +199,8 @@ export function createMcpHandler({
         result = evaluateNativeStateGovernance(args, {
           estopLatched: epochGate.isLatched(),
         });
+      } else if (name === 'x402_fair_usage_quote') {
+        result = quoteX402FairUsage(args);
       } else if (name === 'workforce_studio_lease_evaluate') {
         if (epochGate.isLatched()) {
           result = {

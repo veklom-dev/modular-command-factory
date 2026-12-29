@@ -218,6 +218,18 @@ export const SCHEMAS = Object.freeze({
       estopActive: { type: 'boolean' },
     },
   },
+  X402QuoteInput: {
+    type: 'object',
+    additionalProperties: false,
+    properties: {
+      decision: { type: 'string', enum: ['ALLOW', 'BLOCK', 'ESTOP_HALT'] },
+      tier: { type: 'string', enum: ['deterministic', 'hybrid_roi'] },
+      usedMonthlyActions: { type: 'number', minimum: 0 },
+      spentMonthlyMicroUsdc: { type: 'number', minimum: 0 },
+      networkMode: { type: 'string', enum: ['TESTNET', 'LIVE_MAINNET'] },
+      allowMainnet: { type: 'boolean' },
+    },
+  },
   EstopMcpInput: {
     type: 'object',
     additionalProperties: false,
